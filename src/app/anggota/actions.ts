@@ -7,6 +7,7 @@ import { getDb, schema } from "../../db/client";
 import { requireBendahara, type SessionUser } from "../../lib/auth";
 import { writeAudit } from "../../lib/audit";
 import { nextNomorUrut, validateMemberInput } from "../../lib/kas";
+import { validateExitInput } from "../../lib/special-contribution";
 import { ForbiddenError } from "../../lib/permissions";
 import type { FormState } from "../actions";
 
@@ -91,4 +92,54 @@ export async function updateMemberAction(_prev: FormState, formData: FormData): 
   revalidatePath("/anggota");
   revalidatePath("/");
   redirect("/anggota");
+}
+
+export async function markMemberExitAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const g = await guard();
+  if ("error" in g) return { error: g.error };
+  const id = Number(formData.get("id"));
+  const [m] = Number.isInteger(id) && id > 0 ? await getDb().select({ nama: schema.members.nama }).from(schema.members).where(eq(schema.members.id, id)).limit(1) : [];
+  if (!m) return { error: "Anggota tidak ditemukan" };
+  const today = new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
+  const parsed = validateExitInput({ date: formData.get("date"), reason: formData.get("reason") }, today);
+  if (!parsed.ok) return { error: parsed.error };
+  const db = getDb();
+  try {
+    await db
+      .insert(schema.memberExits)
+      .values({ memberId: id, exitDate: parsed.date, reason: parsed.reason, createdByUserId: g.session.id })
+      .onConflictDoUpdate({ target: schema.memberExits.memberId, set: { exitDate: parsed.date, reason: parsed.reason, createdByUserId: g.session.id } });
+  } catch {
+    return { error: "Tabel catatan keluar belum siap. Jalankan workflow Database (tabel dan seed) dulu." };
+  }
+  await db.update(schema.members).set({ isActive: false }).where(eq(schema.members.id, id));
+  await writeAudit(g.session, {
+    action: "anggota_keluar",
+    targetTable: "members",
+    targetId: id,
+    summary: `Anggota ${m.nama} keluar pada ${parsed.date}${parsed.reason ? ` (alasan: ${parsed.reason})` : ""}`,
+  });
+  revalidatePath("/anggota");
+  revalidatePath("/");
+  redirect("/anggota");
+}
+
+export async function reactivateMemberAction(formData: FormData): Promise<void> {
+  const g = await guard();
+  if ("error" in g) return;
+  const id = Number(formData.get("id"));
+  if (!Number.isInteger(id) || id <= 0) return;
+  const db = getDb();
+  const [m] = await db.select({ nama: schema.members.nama }).from(schema.members).where(eq(schema.members.id, id)).limit(1);
+  if (!m) return;
+  await db.update(schema.members).set({ isActive: true }).where(eq(schema.members.id, id));
+  try {
+    await db.delete(schema.memberExits).where(eq(schema.memberExits.memberId, id));
+  } catch {
+    // tabel catatan keluar belum ada: abaikan
+  }
+  await writeAudit(g.session, { action: "aktifkan_anggota", targetTable: "members", targetId: id, summary: `Mengaktifkan kembali anggota ${m.nama}` });
+  revalidatePath("/anggota");
+  revalidatePath("/");
+  redirect(`/anggota/${id}/ubah`);
 }

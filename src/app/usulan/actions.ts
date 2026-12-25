@@ -21,7 +21,8 @@ async function decide(formData: FormData, decision: Decision): Promise<void> {
     const [member] = await db.select().from(schema.members).where(eq(schema.members.id, req.memberId)).limit(1);
     if (!member) return;
 
-    const reviewed = { status: decision, reviewedByUserId: session.id, reviewedAt: new Date() };
+    const reason = decision === "rejected" ? String(formData.get("alasan") ?? "").replace(/\s+/g, " ").trim().slice(0, 200) || null : null;
+    const reviewed = { status: decision, reviewedByUserId: session.id, reviewedAt: new Date(), reviewNote: reason };
     const summaryText = describeChange(member, { nama: req.proposedNama, whatsapp: req.proposedWhatsapp });
 
     if (decision === "approved") {
@@ -43,7 +44,7 @@ async function decide(formData: FormData, decision: Decision): Promise<void> {
       action: decision === "approved" ? "setujui_usulan_anggota" : "tolak_usulan_anggota",
       targetTable: "member_change_requests",
       targetId: id,
-      summary: `${decision === "approved" ? "Menyetujui" : "Menolak"} usulan anggota ${member.nama}: ${summaryText}`,
+      summary: `${decision === "approved" ? "Menyetujui" : "Menolak"} usulan anggota ${member.nama}: ${summaryText}${reason ? ` (alasan: ${reason})` : ""}`,
     });
   } catch (e) {
     if (!(e instanceof ForbiddenError)) throw e;

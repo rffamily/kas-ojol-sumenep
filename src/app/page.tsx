@@ -6,6 +6,7 @@ import PublicPage from "../components/PublicPage";
 import PublicSummary from "../components/PublicSummary";
 import ThemeToggle from "../components/ThemeToggle";
 import QuickAdd from "../components/QuickAdd";
+import SafeBoundary from "../components/SafeBoundary";
 import TrendChart from "../components/TrendChart";
 import { clampChartYear } from "../lib/chart";
 import { getSession } from "../lib/auth";
@@ -98,10 +99,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
 
   return (
     <AppShell session={session} active="dashboard">
-      <div className="flex flex-col gap-4">
-        {announcement ? <AnnouncementBanner text={announcement.text} by={announcement.by} at={announcement.at} /> : null}
+      <div className="flex flex-col gap-4 lg:grid lg:grid-flow-dense lg:grid-cols-3 lg:items-start">
+        {announcement ? <div className="lg:col-span-3"><AnnouncementBanner text={announcement.text} by={announcement.by} at={announcement.at} /></div> : null}
         {pendingProofs + pendingChanges > 0 ? (
-          <section className="card flex flex-col gap-2 border-l-4 border-[var(--warn)] p-4 text-sm">
+          <section className="card flex flex-col gap-2 border-l-4 border-[var(--warn)] p-4 text-sm lg:col-span-3">
             <h2 className="font-semibold">Perlu tindakan</h2>
             {pendingProofs > 0 ? (
               <Link href="/konfirmasi" className="underline">
@@ -115,7 +116,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
             ) : null}
           </section>
         ) : null}
-        <section className="card p-5">
+        <section className="card p-5 lg:col-start-3">
           <p className="text-sm opacity-70">Saldo Kas Bersih</p>
           <p className="mt-1 text-3xl font-bold">{formatRupiah(d.saldo)}</p>
           <p className="mt-1 text-xs opacity-60">
@@ -123,7 +124,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
           </p>
         </section>
 
-        <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <section className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:col-start-3 lg:grid-cols-2">
           <Stat label="Total Pemasukan Iuran" value={formatRupiah(d.totalIncome)} />
           <Stat label="Total Kas Keluar" value={formatRupiah(d.totalExpense)} />
           <Stat label={`Pemasukan ${MONTH_NAMES[now.month - 1]}`} value={formatRupiah(d.incomeThisMonth)} />
@@ -134,7 +135,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
           />
         </section>
 
-        <section id="tren" className="card p-4">
+        <section id="tren" className="card p-4 lg:col-span-2 lg:col-start-1 lg:row-span-2">
           <div className="mb-2 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1">
               {canPrev ? (
@@ -162,7 +163,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
               </span>
             </p>
           </div>
-          <TrendChart key={chartYear} data={trend} year={chartYear} initialMonth={chartYear === now.year ? now.month : 0} />
+          <SafeBoundary label="Grafik">
+            <TrendChart key={chartYear} data={trend} year={chartYear} initialMonth={chartYear === now.year ? now.month : 0} />
+          </SafeBoundary>
         </section>
       </div>
       {canMutate(session.role) ? <QuickAdd /> : null}

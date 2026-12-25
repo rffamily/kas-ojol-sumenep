@@ -31,6 +31,7 @@ function Item({ r, canDecide }: { r: ChangeRequestRow; canDecide: boolean }) {
         </p>
       ) : null}
       {r.note ? <p className="text-xs opacity-70">Catatan: {r.note}</p> : null}
+      {r.status === "rejected" && r.reviewNote ? <p className="text-xs opacity-70">Alasan tolak: {r.reviewNote}</p> : null}
       <p className="text-xs opacity-50">Diajukan {formatDateTimeWib(r.createdAt)} WIB</p>
       {r.status === "pending" && canDecide ? (
         <div className="flex gap-2">
@@ -40,8 +41,9 @@ function Item({ r, canDecide }: { r: ChangeRequestRow; canDecide: boolean }) {
               Setujui
             </button>
           </form>
-          <form action={rejectChangeAction}>
+          <form action={rejectChangeAction} className="flex items-center gap-2">
             <input type="hidden" name="id" value={r.id} />
+            <input name="alasan" maxLength={200} placeholder="Alasan tolak (opsional)" aria-label="Alasan tolak" className="field !py-1 text-xs" />
             <button type="submit" className="btn-ghost">
               Tolak
             </button>

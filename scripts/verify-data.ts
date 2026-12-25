@@ -30,8 +30,10 @@ import { BULK_BATCH_SIZE, uniqueUsername } from "../src/lib/member-account";
 import { parseProofMonths, proofTotal, validateProofDataUrl, validateProofMonths } from "../src/lib/proof";
 import { buildLedger as buildLedgerForRecap, filterLedger as filterLedgerForRecap, normalizeQuery, parseDateParam } from "../src/lib/ledger";
 import { MAX_MONTHLY_AMOUNT, parseMonthlyAmount, validateMonthlyAmountInput } from "../src/lib/monthly-amount";
-import { buildYearlyRecap } from "../src/lib/yearly-recap";
+import { buildYearlyRecap, pickRecapYear } from "../src/lib/yearly-recap";
 import { apkFileName, isApkAsset } from "../src/lib/changelog";
+import { buildSpecialText, validateExitInput, validateSpecialInput } from "../src/lib/special-contribution";
+import { recapPdfLines } from "../src/lib/recap-pdf";
 import { signToken, verifyToken } from "../src/lib/session-token";
 import { ForbiddenError, assertCanMutate, canImport, canMutate, canPostAnnouncement, canReviewChangeRequests, errorToResponse, guardMutation } from "../src/lib/permissions";
 import {
@@ -1046,6 +1048,36 @@ async function main() {
     assert.equal(isApkAsset("kas-ojol-sumenep-v1.3.2.apk.zip"), false);
     const flow = readFileSync(".github/workflows/native.yml", "utf8");
     assert.ok(flow.includes('"kas-ojol-sumenep-v${APP_VERSION}.apk"'));
+  });
+
+  await check("paket akhir tahun: iuran khusus, anggota keluar, rekap PDF, pengaman galat, alasan tolak", () => {
+    const okInput = validateSpecialInput({ title: "  Santunan   sakit ", amount: "Rp 20.000" });
+    assert.ok(okInput.ok && okInput.value.title === "Santunan sakit" && okInput.value.amount === 20000);
+    assert.equal(validateSpecialInput({ title: "ab", amount: "20000" }).ok, false);
+    assert.equal(validateSpecialInput({ title: "Santunan", amount: "500" }).ok, false);
+    const txt = buildSpecialText({ title: "Santunan", amount: 20000, paid: ["Andi", "Budi"], unpaid: ["Citra"] });
+    assert.ok(txt.includes("Santunan".toUpperCase()) && txt.includes("Sudah bayar (2)") && txt.includes("Belum bayar (1)") && txt.includes(formatRupiah(40000)));
+    const exitOk = validateExitInput({ date: "2026-12-01", reason: " pindah  kota " }, "2026-12-25");
+    assert.ok(exitOk.ok && exitOk.reason === "pindah kota");
+    assert.equal(validateExitInput({ date: "2027-01-01", reason: "" }, "2026-12-25").ok, false);
+    assert.equal(validateExitInput({ date: "2026-02-30", reason: "" }, "2026-12-25").ok, false);
+    assert.equal(pickRecapYear("1999", 2026), 2026);
+    assert.equal(pickRecapYear("2025", 2026), 2025);
+    const lines = recapPdfLines(
+      { year: 2026, saldoAwal: 0, saldoAkhir: 1000, masuk: 1000, keluar: 0, months: [{ month: 1, masuk: 1000, keluar: 0 }], expenses: [], disciplined: [], activeCount: 2, arrearsCount: 1, text: "" },
+      12,
+    );
+    assert.ok(lines.some((l) => l.startsWith("Saldo akhir")) && lines.some((l) => l.includes("menunggak")));
+    for (const f of ["src/app/iuran-khusus/page.tsx", "src/app/iuran-khusus/[id]/page.tsx", "src/app/api/ekspor/rekap-pdf/route.ts"]) {
+      assert.ok(readFileSync(f, "utf8").includes("getStaffSession()"), `${f} harus memakai getStaffSession`);
+    }
+    const sa = readFileSync("src/app/iuran-khusus/actions.ts", "utf8");
+    assert.ok(sa.split("requireBendahara()").length >= 3);
+    assert.ok(readFileSync("src/app/anggota/actions.ts", "utf8").includes("markMemberExitAction"));
+    assert.ok(readFileSync("src/app/error.tsx", "utf8").length > 0 && readFileSync("src/app/global-error.tsx", "utf8").length > 0);
+    assert.ok(readFileSync("src/components/SafeBoundary.tsx", "utf8").includes("getDerivedStateFromError"));
+    assert.ok(readFileSync("src/app/usulan/actions.ts", "utf8").includes('"alasan"'));
+    assert.ok(readFileSync("src/app/page.tsx", "utf8").includes("lg:grid-cols-3"));
   });
 
   const secret = "rahasia-uji-yang-panjangnya-lebih-dari-32-karakter";

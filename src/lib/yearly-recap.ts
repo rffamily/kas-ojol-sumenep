@@ -76,3 +76,9 @@ export function buildYearlyRecap(input: { year: number; ledger: LedgerRow[]; mat
 
   return { year, saldoAwal, saldoAkhir, masuk, keluar, months, expenses, disciplined, activeCount: active.length, arrearsCount, text: lines.join("\n") };
 }
+
+/** Tahun valid untuk rekap (2000 sampai tahun berjalan); selain itu memakai tahun berjalan. */
+export function pickRecapYear(raw: unknown, currentYear: number): number {
+  const n = Number(raw);
+  return Number.isInteger(n) && n >= 2000 && n <= currentYear ? n : currentYear;
+}
