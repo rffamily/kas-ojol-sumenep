@@ -44,6 +44,9 @@ export default async function LaporanPage({ searchParams }: { searchParams: Prom
             <Link href="/rekap" className="btn-ghost">
               Rekap tahunan
             </Link>
+            <Link href="/iuran-khusus" className="btn-ghost">
+              Iuran khusus
+            </Link>
             <Link href="/riwayat" className="btn-ghost">
               Riwayat
             </Link>

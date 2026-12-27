@@ -4,10 +4,10 @@ import AppShell from "../../components/AppShell";
 import ReportShare from "../../components/ReportShare";
 import { getStaffSession } from "../../lib/auth";
 import { formatRupiah } from "../../lib/format";
-import { MONTH_NAMES, buildMatrix, jakartaYearMonth, type MemberRow } from "../../lib/kas";
-import { buildLedger } from "../../lib/ledger";
-import { loadLedgerSources, loadMembers, loadPayments, loadYears } from "../../lib/queries";
-import { buildYearlyRecap } from "../../lib/yearly-recap";
+import { MONTH_NAMES, jakartaYearMonth } from "../../lib/kas";
+import { loadYears } from "../../lib/queries";
+import RecapPdfButtons from "../../components/RecapPdfButtons";
+import { loadYearlyRecap, pickRecapYear } from "../../lib/recap-data";
 
 export const dynamic = "force-dynamic";
 
@@ -16,22 +16,8 @@ export default async function RekapPage({ searchParams }: { searchParams: Promis
   if (!session) redirect("/login");
 
   const now = jakartaYearMonth(new Date());
-  const yearParam = Number((await searchParams).tahun);
-  const year = Number.isInteger(yearParam) && yearParam >= 2000 && yearParam <= now.year ? yearParam : now.year;
-  const cutoff = year === now.year ? now.month : 12;
-
-  const [members, payments, sources, years] = await Promise.all([
-    loadMembers() as Promise<MemberRow[]>,
-    loadPayments(year),
-    loadLedgerSources(),
-    loadYears(),
-  ]);
-  const recap = buildYearlyRecap({
-    year,
-    ledger: buildLedger(sources.payments, sources.expenses),
-    matrix: buildMatrix(members, payments, year, { year, month: cutoff }),
-    cutoffMonth: cutoff,
-  });
+  const year = pickRecapYear((await searchParams).tahun, now.year);
+  const [{ recap, cutoff }, years] = await Promise.all([loadYearlyRecap(year), loadYears()]);
   const options = [...new Set([...years, now.year])].filter((y) => y <= now.year).sort((a, b) => b - a);
   const peak = Math.max(1, ...recap.months.map((m) => Math.max(m.masuk, m.keluar)));
 
@@ -96,6 +82,7 @@ export default async function RekapPage({ searchParams }: { searchParams: Promis
         <p className="text-sm opacity-70">
           {recap.disciplined.length} dari {recap.activeCount} anggota aktif lunas sampai {MONTH_NAMES[cutoff - 1]} {year}.
         </p>
+        <RecapPdfButtons year={year} />
         <ReportShare text={recap.text} />
       </div>
     </AppShell>

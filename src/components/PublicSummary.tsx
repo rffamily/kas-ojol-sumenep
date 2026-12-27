@@ -7,6 +7,7 @@ import { arrearsTone } from "../lib/arrears-color";
 import { buildArrearsList, totalOwed } from "../lib/transparency";
 import AnnouncementBanner from "./AnnouncementBanner";
 import MemberList, { type MemberListRow } from "./MemberList";
+import SafeBoundary from "./SafeBoundary";
 import TrendChart from "./TrendChart";
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
@@ -88,7 +89,7 @@ export default async function PublicSummary() {
 
       <section className="card p-4">
         <h2 className="mb-2 text-sm font-semibold">Tren bulanan {now.year}</h2>
-        <TrendChart data={d.trend} year={now.year} initialMonth={now.month} />
+        <SafeBoundary label="Grafik"><TrendChart data={d.trend} year={now.year} initialMonth={now.month} /></SafeBoundary>
       </section>
 
       {recent.length > 0 ? (
@@ -134,7 +135,7 @@ export default async function PublicSummary() {
             <span>lama</span>
           </div>
         ) : null}
-        <MemberList rows={listRows} />
+        <SafeBoundary label="Daftar anggota"><MemberList rows={listRows} /></SafeBoundary>
       </section>
     </>
   );

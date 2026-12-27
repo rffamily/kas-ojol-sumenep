@@ -144,3 +144,42 @@ export const paymentProofs = pgTable(
   },
   (t) => [index("payment_proofs_status_idx").on(t.status)],
 );
+
+/** Iuran khusus/insidental (mis. santunan, THR). Dicatat terpisah dari saldo kas bulanan. */
+export const specialContributions = pgTable("special_contributions", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  amount: integer("amount").notNull(),
+  isActive: boolean("is_active").notNull().default(true),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  createdByUserId: integer("created_by_user_id").references(() => users.id),
+});
+
+/** Pembayaran iuran khusus per anggota (satu anggota satu kali per iuran). */
+export const specialPayments = pgTable(
+  "special_payments",
+  {
+    id: serial("id").primaryKey(),
+    contributionId: integer("contribution_id")
+      .notNull()
+      .references(() => specialContributions.id),
+    memberId: integer("member_id")
+      .notNull()
+      .references(() => members.id),
+    amount: integer("amount").notNull(),
+    paidAt: timestamp("paid_at", { withTimezone: true }).notNull().defaultNow(),
+    recordedByUserId: integer("recorded_by_user_id").references(() => users.id),
+  },
+  (t) => [uniqueIndex("special_payments_unique").on(t.contributionId, t.memberId)],
+);
+
+/** Catatan anggota keluar/pindah (tanggal dan alasan). Anggota tetap tersimpan, hanya dinonaktifkan. */
+export const memberExits = pgTable("member_exits", {
+  memberId: integer("member_id")
+    .primaryKey()
+    .references(() => members.id),
+  exitDate: date("exit_date").notNull(),
+  reason: text("reason"),
+  createdByUserId: integer("created_by_user_id").references(() => users.id),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
