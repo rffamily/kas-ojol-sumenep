@@ -388,12 +388,12 @@ async function main() {
     });
     const lines = text.split("\n");
     assert.equal(lines[0], "🧾 *BUKTI SETORAN KAS OJOL SUMENEP*");
-    assert.equal(lines[2], "No. TRX     : TRX-20261213-ABCDE");
-    assert.equal(lines[3], "Tanggal     : 13 Desember 2026");
-    assert.equal(lines[4], "Nama        : Achmad (Gojek)");
-    assert.equal(lines[5], "Bulan Bayar : Januari - Maret 2026");
-    assert.equal(lines[6], "Nominal     : Rp 15.000");
-    assert.equal(lines[7], "Status      : LUNAS");
+    assert.equal(lines[2], "No. TRX: TRX-20261213-ABCDE");
+    assert.equal(lines[3], "Tanggal: 13 Desember 2026");
+    assert.equal(lines[4], "Nama: Achmad (Gojek)");
+    assert.equal(lines[5], "Bulan Bayar: Januari - Maret 2026");
+    assert.equal(lines[6], "Nominal: Rp 15.000");
+    assert.equal(lines[7], "Status: Diterima");
     assert.equal(lines[8], "Sisa Tunggakan: Lunas");
     assert.equal(lines[9], "Dicatat oleh: Bendahara");
     assert.equal(lines[11], "Terima kasih atas partisipasinya.");

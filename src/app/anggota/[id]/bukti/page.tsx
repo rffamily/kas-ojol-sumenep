@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import AppShell from "../../../../components/AppShell";
 import { getStaffSession } from "../../../../lib/auth";
 import { countArrears, jakartaYearMonth } from "../../../../lib/kas";
-import { loadMember, loadMemberPayments, loadPaymentsByTrx } from "../../../../lib/queries";
+import { loadMember, loadMemberPayments, loadPaymentsByTrx, loadRecorderLabel } from "../../../../lib/queries";
 import { TRX_PATTERN, buildReceiptText, waLink } from "../../../../lib/receipt";
 import ReceiptPdfButtons from "../../../../components/ReceiptPdfButtons";
 import ReceiptActions from "./receipt-actions";
@@ -44,6 +44,7 @@ export default async function ReceiptPage({
     months: own.map((r) => r.month),
     total: own.reduce((sum, r) => sum + r.amount, 0),
     arrears,
+    recordedBy: await loadRecorderLabel(trx),
   });
   const waUrl = member.whatsappNumber ? waLink(member.whatsappNumber, text) : null;
 

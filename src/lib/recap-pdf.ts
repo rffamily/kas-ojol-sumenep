@@ -2,7 +2,7 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { formatRupiah } from "./format";
 import { MONTH_NAMES } from "./kas";
 import { formatShortDate } from "./ledger";
-import { toWinAnsi } from "./report-pdf";
+import { toWinAnsi, wrapText } from "./report-pdf";
 import type { YearlyRecap } from "./yearly-recap";
 
 /** Baris teks isi rekap (tanpa penanda tebal WhatsApp) untuk PDF dan pengujian. */
@@ -49,19 +49,14 @@ export async function buildRecapPdf(r: YearlyRecap, cutoff: number, generatedAt:
       y = H - M;
     }
     const heading = line === "Per bulan (masuk / keluar)" || line === "Rincian kas keluar";
-    // Pecah baris panjang agar tidak keluar halaman.
-    let rest = toWinAnsi(line);
     const f = heading ? bold : font;
-    while (rest.length > 0) {
-      let cut = rest.length;
-      while (cut > 1 && f.widthOfTextAtSize(rest.slice(0, cut), 10) > W - M * 2) cut -= 1;
-      page.drawText(rest.slice(0, cut), { x: M, y, size: 10, font: f, color: rgb(0.1, 0.1, 0.1) });
-      rest = rest.slice(cut);
-      y -= 15;
-      if (y < M + 20 && rest.length > 0) {
+    for (const part of wrapText(f, line, 10, W - M * 2)) {
+      if (y < M + 20) {
         page = doc.addPage([W, H]);
         y = H - M;
       }
+      page.drawText(part, { x: M, y, size: 10, font: f, color: rgb(0.1, 0.1, 0.1) });
+      y -= 15;
     }
   }
   return doc.save();

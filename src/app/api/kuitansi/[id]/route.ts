@@ -1,6 +1,6 @@
 import { getSession } from "../../../../lib/auth";
 import { countArrears, jakartaYearMonth } from "../../../../lib/kas";
-import { loadLinkedMemberId, loadMember, loadMemberPayments, loadPaymentsByTrx } from "../../../../lib/queries";
+import { loadLinkedMemberId, loadMember, loadMemberPayments, loadPaymentsByTrx, loadRecorderLabel } from "../../../../lib/queries";
 import { TRX_PATTERN } from "../../../../lib/receipt";
 import { buildReceiptPdf } from "../../../../lib/receipt-pdf";
 
@@ -37,6 +37,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     months: own.map((r) => r.month),
     total: own.reduce((sum, r) => sum + r.amount, 0),
     arrears,
+    recordedBy: await loadRecorderLabel(trx),
   });
   return new Response(new Uint8Array(pdf), {
     headers: {

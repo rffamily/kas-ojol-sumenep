@@ -2,7 +2,7 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { formatRupiah } from "./format";
 import { PLATFORM_LABEL } from "./kas";
 import { formatDateId, monthsLabel, type ReceiptInput } from "./receipt";
-import { toWinAnsi } from "./report-pdf";
+import { toWinAnsi, wrapText } from "./report-pdf";
 
 /** Baris isi kuitansi (label, nilai) dipakai PDF dan pengujian. */
 export function receiptPdfLines(r: ReceiptInput): Array<[string, string]> {
@@ -12,7 +12,7 @@ export function receiptPdfLines(r: ReceiptInput): Array<[string, string]> {
     ["Nama", `${r.nama} (${PLATFORM_LABEL[r.platform]})`],
     ["Bulan dibayar", monthsLabel(r.year, r.months)],
     ["Nominal", formatRupiah(r.total)],
-    ["Status", "LUNAS"],
+    ["Status", "Diterima"],
     ["Sisa tunggakan", r.arrears === 0 ? "Lunas" : `${r.arrears} bulan`],
   ];
 }
@@ -34,11 +34,15 @@ export async function buildReceiptPdf(r: ReceiptInput): Promise<Uint8Array> {
   for (const [label, value] of receiptPdfLines(r)) {
     page.drawText(toWinAnsi(label), { x: 30, y, size: 10, font, color: rgb(0.4, 0.4, 0.4) });
     const isTotal = label === "Nominal";
-    page.drawText(toWinAnsi(value), { x: 140, y, size: isTotal ? 14 : 11, font: isTotal || label === "Status" ? bold : font, color: label === "Status" ? green : ink });
+    const size = isTotal ? 14 : 11;
+    const face = isTotal || label === "Status" ? bold : font;
+    const parts = wrapText(face, value, size, 250);
+    parts.forEach((part, i) => page.drawText(part, { x: 140, y: y - i * 14, size, font: face, color: label === "Status" ? green : ink }));
+    y -= (parts.length - 1) * 14;
     page.drawLine({ start: { x: 30, y: y - 10 }, end: { x: 390, y: y - 10 }, thickness: 0.5, color: rgb(0.85, 0.85, 0.85) });
     y -= 38;
   }
-  page.drawText("Dicatat oleh: Bendahara", { x: 30, y: y - 10, size: 10, font, color: ink });
+  page.drawText(toWinAnsi(`Dicatat oleh: ${r.recordedBy ?? "Bendahara"}`), { x: 30, y: y - 10, size: 10, font, color: ink });
   page.drawText("Terima kasih atas partisipasinya.", { x: 30, y: 40, size: 10, font, color: rgb(0.4, 0.4, 0.4) });
   return doc.save();
 }

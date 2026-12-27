@@ -66,6 +66,8 @@ export type ReceiptInput = {
   months: number[];
   total: number;
   arrears: number;
+  /** Peran yang mencatat; kosong (data impor lama) = Bendahara. */
+  recordedBy?: string;
 };
 
 /** Teks bukti setoran untuk WhatsApp. */
@@ -74,14 +76,14 @@ export function buildReceiptText(r: ReceiptInput): string {
   return [
     "🧾 *BUKTI SETORAN KAS OJOL SUMENEP*",
     line,
-    `No. TRX     : ${r.trxCode}`,
-    `Tanggal     : ${formatDateId(r.paidAt)}`,
-    `Nama        : ${r.nama} (${PLATFORM_LABEL[r.platform]})`,
-    `Bulan Bayar : ${monthsLabel(r.year, r.months)}`,
-    `Nominal     : ${formatRupiah(r.total)}`,
-    "Status      : LUNAS",
+    `No. TRX: ${r.trxCode}`,
+    `Tanggal: ${formatDateId(r.paidAt)}`,
+    `Nama: ${r.nama} (${PLATFORM_LABEL[r.platform]})`,
+    `Bulan Bayar: ${monthsLabel(r.year, r.months)}`,
+    `Nominal: ${formatRupiah(r.total)}`,
+    "Status: Diterima",
     `Sisa Tunggakan: ${r.arrears === 0 ? "Lunas" : `${r.arrears} bulan`}`,
-    "Dicatat oleh: Bendahara",
+    `Dicatat oleh: ${r.recordedBy ?? "Bendahara"}`,
     line,
     "Terima kasih atas partisipasinya.",
   ].join("\n");
