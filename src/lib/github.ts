@@ -1,4 +1,4 @@
-import { GITHUB_REPO, isApkAsset, isUserFacing, parseReleaseTag, type ChangeItem } from "./changelog";
+import { GITHUB_REPO, canonicalApkUrl, isApkAsset, isUserFacing, parseReleaseTag, type ChangeItem } from "./changelog";
 
 const API = `https://api.github.com/repos/${GITHUB_REPO}`;
 const HEADERS = { Accept: "application/vnd.github+json", "User-Agent": "kas-ojol-sumenep" };
@@ -34,7 +34,7 @@ export async function fetchLatestApk(): Promise<LatestApk | null> {
     const info = parseReleaseTag(rel.tag_name);
     const asset = rel.assets?.find((a) => isApkAsset(a.name));
     if (!info || !asset) return null;
-    return { version: info.version, versionCode: info.versionCode, url: asset.browser_download_url };
+    return { version: info.version, versionCode: info.versionCode, url: canonicalApkUrl(asset.browser_download_url) };
   } catch {
     return null;
   }
