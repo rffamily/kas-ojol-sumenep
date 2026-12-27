@@ -11,7 +11,7 @@ export default function DeletePaymentButton({ paymentId, label }: { paymentId: n
       }}
     >
       <input type="hidden" name="paymentId" value={paymentId} />
-      <button type="submit" className="text-sm text-red-600 underline dark:text-red-400">
+      <button type="submit" className="link-tap text-sm text-red-600 underline dark:text-red-400">
         Hapus
       </button>
     </form>

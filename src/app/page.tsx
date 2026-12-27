@@ -24,7 +24,7 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
     <div className="card p-4">
       <p className="text-xs opacity-70">{label}</p>
       <p className="mt-1 text-lg font-bold">{value}</p>
-      {hint ? <p className="mt-0.5 text-xs opacity-60">{hint}</p> : null}
+      {hint ? <p className="mt-0.5 text-xs opacity-70">{hint}</p> : null}
     </div>
   );
 }
@@ -41,7 +41,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
             <img src="/icons/icon-192.png" alt="" width={44} height={44} className="h-11 w-11 rounded-xl shadow-sm" />
             <div>
               <h1 className="text-lg font-extrabold leading-tight">Kas Ojol Sumenep</h1>
-              <p className="text-xs opacity-60">Saldo kas dan iuran yang belum dibayar</p>
+              <p className="text-xs opacity-70">Saldo kas dan iuran yang belum dibayar</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -53,7 +53,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
         </header>
         <InstallPrompt apk={apk ? { version: apk.version, url: apk.url } : null} />
         <PublicSummary />
-        <p className="pb-4 text-center text-xs opacity-50">
+        <p className="pb-4 text-center text-xs opacity-70">
           Pengurus (bendahara, ketua, pengawas) masuk lewat tombol Masuk untuk mengelola kas.
         </p>
         <p className="pb-4 text-center text-sm">
@@ -99,18 +99,19 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
 
   return (
     <AppShell session={session} active="dashboard">
+      <h1 className="sr-only">Beranda</h1>
       <div className="flex flex-col gap-4 lg:grid lg:grid-flow-dense lg:grid-cols-3 lg:items-start">
         {announcement ? <div className="lg:col-span-3"><AnnouncementBanner text={announcement.text} by={announcement.by} at={announcement.at} /></div> : null}
         {pendingProofs + pendingChanges > 0 ? (
           <section className="card flex flex-col gap-2 border-l-4 border-[var(--warn)] p-4 text-sm lg:col-span-3">
             <h2 className="font-semibold">Perlu tindakan</h2>
             {pendingProofs > 0 ? (
-              <Link href="/konfirmasi" className="underline">
+              <Link href="/konfirmasi" className="link-tap underline">
                 {pendingProofs} bukti transfer menunggu konfirmasi
               </Link>
             ) : null}
             {pendingChanges > 0 ? (
-              <Link href="/usulan" className="underline">
+              <Link href="/usulan" className="link-tap underline">
                 {pendingChanges} usulan ubah data menunggu persetujuan
               </Link>
             ) : null}
@@ -119,7 +120,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
         <section className="card p-5 lg:col-start-3">
           <p className="text-sm opacity-70">Saldo Kas Bersih</p>
           <p className="mt-1 text-3xl font-bold">{formatRupiah(d.saldo)}</p>
-          <p className="mt-1 text-xs opacity-60">
+          <p className="mt-1 text-xs opacity-70">
             {canMutate(session.role) ? "Anda dapat mencatat dan mengubah data kas." : "Akses hanya lihat."}
           </p>
         </section>
@@ -136,7 +137,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
         </section>
 
         <section id="tren" className="card p-4 lg:col-span-2 lg:col-start-1 lg:row-span-2">
-          <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1">
               {canPrev ? (
                 <Link href={`/?tahun=${chartYear - 1}#tren`} scroll={false} aria-label={`Tahun ${chartYear - 1}`} className="arrow-btn">
@@ -145,7 +146,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
               ) : (
                 <span className="arrow-btn opacity-30">‹</span>
               )}
-              <h2 className="min-w-[8.5rem] text-center text-sm font-semibold">Tren bulanan {chartYear}</h2>
+              <h2 className="min-w-[7.5rem] text-center text-sm font-semibold">Tren bulanan {chartYear}</h2>
               {canNext ? (
                 <Link href={`/?tahun=${chartYear + 1}#tren`} scroll={false} aria-label={`Tahun ${chartYear + 1}`} className="arrow-btn">
                   ›

@@ -29,7 +29,7 @@ export default async function UsulanPage({ params }: { params: Promise<{ token: 
         </p>
       </div>
       <ChangeForm token={token} members={members} />
-      <Link href={`/terbuka/${token}`} className="text-center text-sm underline">
+      <Link href={`/terbuka/${token}`} className="link-tap text-center text-sm underline">
         Kembali ke Kas Terbuka
       </Link>
     </PublicPage>

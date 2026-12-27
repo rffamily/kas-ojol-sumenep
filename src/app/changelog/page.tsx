@@ -40,7 +40,7 @@ export default async function ChangelogPage() {
                     <span className={kind === "feat" ? "badge badge-ok" : kind === "fix" ? "badge badge-warn" : "badge badge-muted"}>
                       {KIND_LABEL[kind]}
                     </span>
-                    <span className="text-xs opacity-60">{formatDateId(new Date(item.mergedAt))}</span>
+                    <span className="text-xs opacity-70">{formatDateId(new Date(item.mergedAt))}</span>
                   </div>
                   <p className="mt-2 font-semibold">{text}</p>
                   {body ? <p className="mt-1 whitespace-pre-line text-sm opacity-80">{body}</p> : null}

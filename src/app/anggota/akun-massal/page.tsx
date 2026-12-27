@@ -33,7 +33,7 @@ export default async function BulkAccountsPage() {
             <BulkAccounts waiting={waiting} />
           </>
         )}
-        <Link href="/anggota" className="text-center text-sm underline">
+        <Link href="/anggota" className="link-tap text-center text-sm underline">
           Kembali ke daftar anggota
         </Link>
       </div>

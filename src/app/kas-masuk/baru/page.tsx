@@ -62,13 +62,13 @@ export default async function NewIncomePage({
             {member.nomorUrut}. {member.nama} · {PLATFORM_LABEL[member.platform]} · Tahun {year}
           </p>
           <p className="mt-1 flex gap-4 text-xs">
-            <Link href={`/kas-masuk/baru?anggota=${memberId}&tahun=${year - 1}`} className="underline">
+            <Link href={`/kas-masuk/baru?anggota=${memberId}&tahun=${year - 1}`} className="link-tap underline">
               {year - 1}
             </Link>
-            <Link href={`/kas-masuk/baru?anggota=${memberId}&tahun=${year + 1}`} className="underline">
+            <Link href={`/kas-masuk/baru?anggota=${memberId}&tahun=${year + 1}`} className="link-tap underline">
               {year + 1}
             </Link>
-            <Link href={`/kas-masuk/baru?tahun=${year}`} className="underline">
+            <Link href={`/kas-masuk/baru?tahun=${year}`} className="link-tap underline">
               Ganti anggota
             </Link>
           </p>

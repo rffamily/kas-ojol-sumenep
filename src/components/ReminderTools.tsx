@@ -83,7 +83,7 @@ export default function ReminderTools({ groupText, items, dayKey }: { groupText:
         </button>
       </div>
       {wizard ? (
-        <div className="flex flex-col gap-2 rounded-lg border border-black/10 p-3">
+        <div className="flex flex-col gap-2 rounded-lg border border-[var(--border)] p-3">
           <p className="text-xs opacity-70">
             Sudah diingatkan hari ini: {done.length} dari {withLink} anggota ber-WhatsApp.
           </p>

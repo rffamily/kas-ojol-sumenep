@@ -62,7 +62,8 @@ export default function TrendChart({
               tabIndex={0}
               aria-pressed={active}
               aria-label={`${MONTH_NAMES[i]} ${year}`}
-              style={{ cursor: "pointer", outline: "none" }}
+              className="chart-month"
+              style={{ cursor: "pointer" }}
               onClick={() => setSelected(active ? 0 : d.month)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {

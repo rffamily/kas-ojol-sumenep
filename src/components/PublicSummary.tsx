@@ -15,7 +15,7 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
     <div className="card p-4">
       <p className="text-xs opacity-70">{label}</p>
       <p className="mt-1 text-lg font-bold">{value}</p>
-      {hint ? <p className="mt-0.5 text-xs opacity-60">{hint}</p> : null}
+      {hint ? <p className="mt-0.5 text-xs opacity-70">{hint}</p> : null}
     </div>
   );
 }
@@ -67,7 +67,7 @@ export default async function PublicSummary() {
       <section className="card p-5">
         <p className="text-sm opacity-70">Saldo kas saat ini</p>
         <p className="mt-1 text-3xl font-bold">{formatRupiah(d.saldo)}</p>
-        <p className="mt-1 text-xs opacity-60">
+        <p className="mt-1 text-xs opacity-70">
           Pemasukan iuran dikurangi seluruh kas keluar. Per {formatShortDate(new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10))}.
         </p>
       </section>
@@ -101,7 +101,7 @@ export default async function PublicSummary() {
               <li key={e.id} className="flex items-start justify-between gap-3 py-2 text-sm">
                 <div className="min-w-0">
                   <p className="font-medium">{e.category}</p>
-                  <p className="text-xs opacity-60">
+                  <p className="text-xs opacity-70">
                     {formatShortDate(e.expenseDate)}
                     {e.description ? ` · ${e.description}` : ""}
                   </p>
@@ -120,19 +120,19 @@ export default async function PublicSummary() {
         <h2 className="text-sm font-semibold">
           Daftar anggota ({MONTH_NAMES[0]} - {MONTH_NAMES[now.month - 1]} {now.year})
         </h2>
-        <p className="mt-1 text-xs opacity-60">
+        <p className="mt-1 text-xs opacity-70">
           {activeRows.length} anggota aktif · {activeRows.length - arrears.length} lunas · {arrears.length} menunggak
           {arrears.length > 0 ? ` · total sekitar ${formatRupiah(totalOwed(arrears))}` : ""}
         </p>
         {arrears.length > 0 ? (
           <div className="mt-2 flex items-center gap-2 text-xs opacity-80">
             <span>Tunggakan:</span>
-            <span>sedikit</span>
+            <span>1 bulan</span>
             <i
               className="inline-block h-2 w-24 rounded-full"
               style={{ background: "linear-gradient(90deg, hsl(52,90%,50%), hsl(26,90%,50%), hsl(0,90%,50%))" }}
             />
-            <span>lama</span>
+            <span>paling lama</span>
           </div>
         ) : null}
         <SafeBoundary label="Daftar anggota"><MemberList rows={listRows} /></SafeBoundary>

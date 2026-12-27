@@ -7,19 +7,20 @@ import { writeAudit } from "../../lib/audit";
 import { requireReviewer } from "../../lib/auth";
 import { describeChange } from "../../lib/change-request";
 import { ForbiddenError } from "../../lib/permissions";
+import type { FormState } from "../actions";
 
 type Decision = "approved" | "rejected";
 
-async function decide(formData: FormData, decision: Decision): Promise<void> {
+async function decide(formData: FormData, decision: Decision): Promise<FormState> {
   try {
     const session = await requireReviewer();
     const id = Number(formData.get("id"));
-    if (!Number.isInteger(id) || id <= 0) return;
+    if (!Number.isInteger(id) || id <= 0) return { error: "Usulan tidak valid" };
     const db = getDb();
     const [req] = await db.select().from(schema.memberChangeRequests).where(eq(schema.memberChangeRequests.id, id)).limit(1);
-    if (!req || req.status !== "pending") return;
+    if (!req || req.status !== "pending") return { error: "Usulan sudah diproses. Muat ulang halaman." };
     const [member] = await db.select().from(schema.members).where(eq(schema.members.id, req.memberId)).limit(1);
-    if (!member) return;
+    if (!member) return { error: "Anggota tidak ditemukan" };
 
     const reason = decision === "rejected" ? String(formData.get("alasan") ?? "").replace(/\s+/g, " ").trim().slice(0, 200) || null : null;
     const reviewed = { status: decision, reviewedByUserId: session.id, reviewedAt: new Date(), reviewNote: reason };
@@ -47,17 +48,19 @@ async function decide(formData: FormData, decision: Decision): Promise<void> {
       summary: `${decision === "approved" ? "Menyetujui" : "Menolak"} usulan anggota ${member.nama}: ${summaryText}${reason ? ` (alasan: ${reason})` : ""}`,
     });
   } catch (e) {
-    if (!(e instanceof ForbiddenError)) throw e;
-    return;
+    if (e instanceof ForbiddenError) return { error: e.message };
+    console.error(e);
+    return { error: "Gagal menyimpan. Periksa sinyal, lalu coba lagi." };
   }
   revalidatePath("/usulan");
   revalidatePath("/anggota");
+  return {};
 }
 
-export async function approveChangeAction(formData: FormData): Promise<void> {
-  await decide(formData, "approved");
+export async function approveChangeAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  return decide(formData, "approved");
 }
 
-export async function rejectChangeAction(formData: FormData): Promise<void> {
-  await decide(formData, "rejected");
+export async function rejectChangeAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  return decide(formData, "rejected");
 }

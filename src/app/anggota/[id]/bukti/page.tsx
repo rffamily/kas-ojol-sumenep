@@ -54,7 +54,7 @@ export default async function ReceiptPage({
         <pre className="card whitespace-pre-wrap break-words p-5 font-mono text-sm leading-relaxed">{text}</pre>
         <ReceiptActions text={text} waUrl={waUrl} />
         <ReceiptPdfButtons memberId={memberId} trx={trx} />
-        <Link href="/anggota" className="text-center text-sm underline">
+        <Link href="/anggota" className="link-tap text-center text-sm underline">
           Kembali ke daftar anggota
         </Link>
       </div>

@@ -5,7 +5,7 @@ import { getStaffSession } from "../../lib/auth";
 import { formatDateTimeWib } from "../../lib/ledger";
 import { canReviewChangeRequests } from "../../lib/permissions";
 import { loadChangeRequests, type ChangeRequestRow } from "../../lib/queries";
-import { approveChangeAction, rejectChangeAction } from "./actions";
+import ReviewButtons from "./review-buttons";
 
 export const dynamic = "force-dynamic";
 
@@ -22,33 +22,19 @@ function Item({ r, canDecide }: { r: ChangeRequestRow; canDecide: boolean }) {
       </div>
       {r.proposedNama ? (
         <p>
-          Nama: <span className="opacity-60">{r.memberNama}</span> → <b>{r.proposedNama}</b>
+          Nama: <span className="opacity-70">{r.memberNama}</span> → <b>{r.proposedNama}</b>
         </p>
       ) : null}
       {r.proposedWhatsapp ? (
         <p>
-          WhatsApp: <span className="opacity-60">{r.memberWhatsapp ?? "(kosong)"}</span> → <b>{r.proposedWhatsapp}</b>
+          WhatsApp: <span className="opacity-70">{r.memberWhatsapp ?? "(kosong)"}</span> → <b>{r.proposedWhatsapp}</b>
         </p>
       ) : null}
       {r.note ? <p className="text-xs opacity-70">Catatan: {r.note}</p> : null}
       {r.status === "rejected" && r.reviewNote ? <p className="text-xs opacity-70">Alasan tolak: {r.reviewNote}</p> : null}
-      <p className="text-xs opacity-50">Diajukan {formatDateTimeWib(r.createdAt)} WIB</p>
+      <p className="text-xs opacity-70">Diajukan {formatDateTimeWib(r.createdAt)} WIB</p>
       {r.status === "pending" && canDecide ? (
-        <div className="flex gap-2">
-          <form action={approveChangeAction}>
-            <input type="hidden" name="id" value={r.id} />
-            <button type="submit" className="btn-small">
-              Setujui
-            </button>
-          </form>
-          <form action={rejectChangeAction} className="flex items-center gap-2">
-            <input type="hidden" name="id" value={r.id} />
-            <input name="alasan" maxLength={200} placeholder="Alasan tolak (opsional)" aria-label="Alasan tolak" className="field !py-1 text-xs" />
-            <button type="submit" className="btn-ghost">
-              Tolak
-            </button>
-          </form>
-        </div>
+        <ReviewButtons id={r.id} />
       ) : null}
     </li>
   );
@@ -79,7 +65,11 @@ export default async function UsulanPage() {
           </Link>
         </div>
         {!ready ? (
-          <p className="card p-4 text-sm">Fitur belum siap. Jalankan workflow Database (tabel dan seed) di GitHub Actions.</p>
+          <p className="card p-4 text-sm">
+            {session.role === "developer"
+              ? "Tabel belum siap. Jalankan workflow Database (tabel dan seed) di GitHub Actions."
+              : "Halaman ini belum bisa dimuat. Coba lagi; bila tetap gagal, hubungi developer."}
+          </p>
         ) : (
           <>
             <p className="text-sm opacity-70">

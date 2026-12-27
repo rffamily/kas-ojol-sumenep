@@ -31,7 +31,7 @@ export default function MemberList({ rows }: { rows: MemberListRow[] }) {
         aria-label="Cari anggota"
         className="field mt-3"
       />
-      {needle ? <p className="mt-1 text-xs opacity-60">{shown.length} anggota ditemukan</p> : null}
+      {needle ? <p className="mt-1 text-xs opacity-70">{shown.length} anggota ditemukan</p> : null}
       <ul className="mt-2 flex flex-col gap-1">
         {shown.map((m) => (
           <li
@@ -52,7 +52,7 @@ export default function MemberList({ rows }: { rows: MemberListRow[] }) {
                 ) : null}
               </span>
             ) : (
-              <span className="shrink-0 text-xs opacity-60">Lunas</span>
+              <span className="shrink-0 text-xs opacity-70">Lunas</span>
             )}
           </li>
         ))}

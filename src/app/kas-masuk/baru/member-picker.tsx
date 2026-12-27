@@ -38,7 +38,7 @@ export default function MemberPicker({ members, year }: { members: PickerMember[
                 <span className="min-w-0 truncate font-medium">
                   {m.nomorUrut}. {m.nama}
                 </span>
-                <span className="text-xs opacity-60">{PLATFORM_LABEL[m.platform]}</span>
+                <span className="text-xs opacity-70">{PLATFORM_LABEL[m.platform]}</span>
               </Link>
             </li>
           ))}

@@ -26,6 +26,7 @@ export default async function SayaPage() {
   if (!member) {
     return (
       <AppShell session={session} active="saya">
+        <h1 className="sr-only">Data saya</h1>
         <div className="mx-auto max-w-md">
           <p className="card p-4 text-sm">
             Akun Anda belum dihubungkan ke data anggota. Hubungi bendahara agar akun ini dihubungkan.
@@ -51,6 +52,7 @@ export default async function SayaPage() {
 
   return (
     <AppShell session={session} active="saya">
+        <h1 className="sr-only">Data saya</h1>
       <div className="mx-auto flex max-w-md flex-col gap-4">
         {announcement ? <AnnouncementBanner text={announcement.text} by={announcement.by} at={announcement.at} /> : null}
         <section className="card p-5">
@@ -65,7 +67,7 @@ export default async function SayaPage() {
             <>
               <p className="mt-2 text-2xl font-bold">Belum bayar {arrears} bulan</p>
               <p className="text-sm opacity-70">{formatRupiah(owed)} sampai {MONTH_NAMES[now.month - 1]} {now.year}</p>
-              <a href={memberPaymentLink(member.nomorUrut, member.nama, arrears, owed)} target="_blank" rel="noopener noreferrer" className="btn mt-3 block text-center">
+              <a href={memberPaymentLink(member.nomorUrut, member.nama, arrears, owed)} target="_blank" rel="noopener noreferrer" className="btn mt-3 w-full text-center">
                 Bayar lewat WhatsApp bendahara
               </a>
             </>
@@ -79,7 +81,7 @@ export default async function SayaPage() {
           <section className="card flex flex-col gap-2 p-4 text-sm">
             <h2 className="font-semibold">Bukti transfer saya</h2>
             {proofs.map((p) => (
-              <div key={p.id} className="flex items-start justify-between gap-3 border-t border-black/10 pt-2 first:border-0 first:pt-0">
+              <div key={p.id} className="flex items-start justify-between gap-3 border-t border-[var(--border)] pt-2 first:border-0 first:pt-0">
                 <div>
                   <p>{monthsLabel(p.year, parseProofMonths(p.months))}</p>
                   <p className="text-xs opacity-70">{formatDateId(p.createdAt)}</p>
@@ -104,7 +106,7 @@ export default async function SayaPage() {
           <section className="card flex flex-col gap-2 p-4 text-sm">
             <h2 className="font-semibold">Pengajuan data diri</h2>
             {requests.map((r) => (
-              <div key={r.id} className="flex items-start justify-between gap-3 border-t border-black/10 pt-2 first:border-0 first:pt-0">
+              <div key={r.id} className="flex items-start justify-between gap-3 border-t border-[var(--border)] pt-2 first:border-0 first:pt-0">
                 <div className="min-w-0">
                   <p className="break-words">
                     {[r.proposedNama ? `Nama: ${r.proposedNama}` : null, r.proposedWhatsapp ? `WhatsApp: ${r.proposedWhatsapp}` : null].filter(Boolean).join(" · ")}
@@ -128,7 +130,7 @@ export default async function SayaPage() {
               return (
                 <div
                   key={i}
-                  className={`rounded-lg p-2 text-center text-xs ${paid ? "badge-ok" : future ? "badge-muted opacity-60" : "badge-warn"}`}
+                  className={`rounded-lg p-2 text-center text-xs ${paid ? "badge-ok" : future ? "badge-muted opacity-70" : "badge-warn"}`}
                 >
                   <p className="font-medium">{MONTH_SHORT[i]}</p>
                   <p>{paid ? "Lunas" : future ? "-" : "Belum"}</p>
@@ -144,7 +146,7 @@ export default async function SayaPage() {
             <p className="text-sm opacity-70">Belum ada pembayaran tercatat tahun ini.</p>
           ) : (
             rows.map((r) => (
-              <div key={r.trxCode} className="flex flex-col gap-2 border-t border-black/10 pt-3 first:border-0 first:pt-0">
+              <div key={r.trxCode} className="flex flex-col gap-2 border-t border-[var(--border)] pt-3 first:border-0 first:pt-0">
                 <div className="flex items-start justify-between gap-3 text-sm">
                   <div>
                     <p className="font-medium">{r.monthsLabel}</p>

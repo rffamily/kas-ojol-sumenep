@@ -29,7 +29,7 @@ export default async function KasTerbukaPage({ params }: { params: Promise<{ tok
           <img src="/icons/icon-192.png" alt="" width={44} height={44} className="h-11 w-11 rounded-xl shadow-sm" />
           <div>
             <h1 className="text-lg font-extrabold leading-tight">Kas Terbuka</h1>
-            <p className="text-xs opacity-60">Kas Ojol Sumenep · hanya lihat</p>
+            <p className="text-xs opacity-70">Kas Ojol Sumenep · hanya lihat</p>
           </div>
         </div>
         <ThemeToggle compact />
@@ -41,7 +41,7 @@ export default async function KasTerbukaPage({ params }: { params: Promise<{ tok
         Usulkan ganti nama atau nomor WhatsApp
       </Link>
 
-      <p className="pb-4 text-center text-xs opacity-50">
+      <p className="pb-4 text-center text-xs opacity-70">
         Halaman ini hanya untuk anggota Kas Ojol Sumenep. Jangan sebarkan tautannya ke luar komunitas.
       </p>
     </PublicPage>

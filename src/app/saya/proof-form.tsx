@@ -52,19 +52,25 @@ export default function ProofForm({ unpaidMonths, year }: { unpaidMonths: number
       <fieldset className="grid grid-cols-3 gap-2">
         <legend className="mb-1 text-xs opacity-70">Bulan yang dibayar ({year})</legend>
         {unpaidMonths.map((m) => (
-          <label key={m} className="flex items-center gap-2 rounded-lg border border-black/10 p-2 text-xs">
+          <label key={m} className="flex min-h-[2.75rem] items-center gap-2 rounded-lg border border-[var(--border)] p-2 text-xs">
             <input type="checkbox" name="bulan" value={m} />
             {MONTH_NAMES[m - 1]}
           </label>
         ))}
       </fieldset>
-      <input ref={fileRef} type="file" accept="image/*" onChange={(e) => void onFile(e.target.files?.[0])} className="text-xs" />
+      <label className="flex flex-col gap-1 text-xs">
+        Foto bukti transfer
+        <input ref={fileRef} type="file" accept="image/*" onChange={(e) => void onFile(e.target.files?.[0])} className="min-h-[2.75rem] text-xs" />
+      </label>
       {photo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={photo} alt="Pratinjau bukti transfer" className="max-h-48 rounded-lg border border-black/10 object-contain" />
+        <img src={photo} alt="Pratinjau bukti transfer" className="max-h-48 rounded-lg border border-[var(--border)] object-contain" />
       ) : null}
       <input type="hidden" name="foto" value={photo} />
-      <input name="catatan" maxLength={200} placeholder="Catatan (opsional)" className="field" />
+      <label className="flex flex-col gap-1 text-xs">
+        Catatan (opsional)
+        <input name="catatan" maxLength={200} className="field" />
+      </label>
       {localError || state.error ? (
         <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {localError ?? state.error}

@@ -6,6 +6,8 @@ import { getStaffSession } from "../../lib/auth";
 import { ROLES } from "../../lib/constants";
 import { getDb, schema } from "../../db/client";
 import { canImport } from "../../lib/permissions";
+import ConfirmForm from "../../components/ConfirmForm";
+import SubmitButton from "../../components/SubmitButton";
 import { changeRoleAction, toggleActiveAction } from "./actions";
 import { CreateAccountForm, RenameUsernameForm, ResetPasswordForm } from "./forms";
 
@@ -41,7 +43,7 @@ export default async function KelolaAkunPage() {
         </p>
         <ul className="flex flex-col gap-3">
           {users.map((u) => (
-            <li key={u.id} className={`card p-4 ${u.isActive ? "" : "opacity-60"}`}>
+            <li key={u.id} className={`card p-4 ${u.isActive ? "" : "opacity-70"}`}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="truncate font-medium">{u.name}</p>
@@ -50,7 +52,7 @@ export default async function KelolaAkunPage() {
                 <span className={`badge ${u.isActive ? "badge-ok" : "badge-muted"}`}>{u.isActive ? "Aktif" : "Nonaktif"}</span>
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <form action={changeRoleAction} className="flex items-center gap-2">
+                <ConfirmForm action={changeRoleAction} message={`Simpan peran untuk ${u.username}? Hak aksesnya ikut berubah.`} className="flex items-center gap-2">
                   <input type="hidden" name="id" value={u.id} />
                   <select name="role" defaultValue={u.role} className="field !w-auto" aria-label={`Peran ${u.username}`}>
                     {ROLES.map((r) => (
@@ -59,16 +61,12 @@ export default async function KelolaAkunPage() {
                       </option>
                     ))}
                   </select>
-                  <button type="submit" className="btn-ghost">
-                    Simpan peran
-                  </button>
-                </form>
-                <form action={toggleActiveAction}>
+                  <SubmitButton className="btn-ghost">Simpan peran</SubmitButton>
+                </ConfirmForm>
+                <ConfirmForm action={toggleActiveAction} message={u.isActive ? `Nonaktifkan akun ${u.username}? Akun ini tidak bisa masuk lagi sampai diaktifkan.` : null}>
                   <input type="hidden" name="id" value={u.id} />
-                  <button type="submit" className="btn-ghost">
-                    {u.isActive ? "Nonaktifkan" : "Aktifkan"}
-                  </button>
-                </form>
+                  <SubmitButton className="btn-ghost">{u.isActive ? "Nonaktifkan" : "Aktifkan"}</SubmitButton>
+                </ConfirmForm>
               </div>
               {canChangeUsername(u.role) ? <RenameUsernameForm id={u.id} username={u.username} /> : null}
               <ResetPasswordForm id={u.id} />

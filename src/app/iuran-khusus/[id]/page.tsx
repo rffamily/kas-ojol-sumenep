@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import AppShell from "../../../components/AppShell";
+import ConfirmForm from "../../../components/ConfirmForm";
+import SubmitButton from "../../../components/SubmitButton";
 import ReportShare from "../../../components/ReportShare";
 import { getDb, schema } from "../../../db/client";
 import { getStaffSession } from "../../../lib/auth";
@@ -56,14 +58,12 @@ export default async function SpecialDetailPage({ params }: { params: Promise<{ 
               <li key={m.id} className="card flex items-center justify-between gap-3 p-3">
                 <span className="min-w-0 truncate text-sm">{m.nama}</span>
                 {mutate ? (
-                  <form action={toggleSpecialPaidAction}>
+                  <ConfirmForm action={toggleSpecialPaidAction} message={isPaid ? `Batalkan tanda bayar ${m.nama}?` : null}>
                     <input type="hidden" name="contributionId" value={c.id} />
                     <input type="hidden" name="memberId" value={m.id} />
                     <input type="hidden" name="paid" value={isPaid ? "0" : "1"} />
-                    <button type="submit" className={isPaid ? "btn-small" : "btn-ghost"}>
-                      {isPaid ? "Sudah bayar" : "Tandai bayar"}
-                    </button>
-                  </form>
+                    <SubmitButton className={isPaid ? "btn-small" : "btn-ghost"}>{isPaid ? "✓ Sudah bayar" : "Tandai bayar"}</SubmitButton>
+                  </ConfirmForm>
                 ) : (
                   <span className={`badge ${isPaid ? "badge-ok" : "badge-muted"}`}>{isPaid ? "Sudah" : "Belum"}</span>
                 )}

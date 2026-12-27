@@ -24,16 +24,28 @@ export function CreateAccountForm() {
   return (
     <form action={action} className="card flex flex-col gap-3 p-4">
       <h2 className="text-sm font-semibold">Tambah akun</h2>
-      <input name="name" placeholder="Nama lengkap" required className="field" />
-      <input name="username" placeholder="Username" autoCapitalize="none" required className="field" />
-      <input name="password" type="password" placeholder="Kata sandi awal (min. 8 karakter)" autoComplete="new-password" required className="field" />
-      <select name="role" defaultValue="pengawas" className="field">
-        {ROLES.map((r) => (
-          <option key={r} value={r}>
-            {ROLE_LABEL[r]}
-          </option>
-        ))}
-      </select>
+      <label className="flex flex-col gap-1 text-sm">
+        Nama lengkap
+        <input name="name" required className="field" />
+      </label>
+      <label className="flex flex-col gap-1 text-sm">
+        Username
+        <input name="username" autoCapitalize="none" required className="field" />
+      </label>
+      <label className="flex flex-col gap-1 text-sm">
+        Kata sandi awal (minimal 8 karakter)
+        <input name="password" type="password" autoComplete="new-password" required className="field" />
+      </label>
+      <label className="flex flex-col gap-1 text-sm">
+        Peran
+        <select name="role" defaultValue="pengawas" className="field">
+          {ROLES.map((r) => (
+            <option key={r} value={r}>
+              {ROLE_LABEL[r]}
+            </option>
+          ))}
+        </select>
+      </label>
       <Msg state={state} />
       <button type="submit" disabled={pending} className="btn">
         {pending ? "Menyimpan..." : "Buat akun"}
@@ -47,8 +59,11 @@ export function ResetPasswordForm({ id }: { id: number }) {
   return (
     <form action={action} className="mt-2 flex flex-col gap-2">
       <input type="hidden" name="id" value={id} />
-      <div className="flex gap-2">
-        <input name="password" type="password" placeholder="Kata sandi baru" autoComplete="new-password" required className="field" />
+      <div className="flex items-end gap-2">
+        <label className="flex min-w-0 flex-1 flex-col gap-1 text-xs">
+          Kata sandi baru
+          <input name="password" type="password" autoComplete="new-password" required className="field" />
+        </label>
         <button type="submit" disabled={pending} className="btn-ghost shrink-0">
           {pending ? "..." : "Ganti"}
         </button>

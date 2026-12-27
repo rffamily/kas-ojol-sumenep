@@ -11,7 +11,7 @@ export default function DeleteExpenseButton({ expenseId, label }: { expenseId: n
       }}
     >
       <input type="hidden" name="expenseId" value={expenseId} />
-      <button type="submit" className="text-sm text-red-600 underline dark:text-red-400">
+      <button type="submit" className="link-tap text-sm text-red-600 underline dark:text-red-400">
         Hapus
       </button>
     </form>

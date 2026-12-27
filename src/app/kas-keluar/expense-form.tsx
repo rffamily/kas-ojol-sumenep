@@ -59,7 +59,7 @@ export default function ExpenseForm({ expense, today }: { expense?: ExpenseValue
       <button type="submit" disabled={pending} className="btn">
         {pending ? "Menyimpan..." : "Simpan"}
       </button>
-      <Link href="/riwayat" className="text-center text-sm underline">
+      <Link href="/riwayat" className="link-tap text-center text-sm underline">
         Batal
       </Link>
     </form>

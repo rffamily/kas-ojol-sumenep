@@ -70,9 +70,9 @@ export default async function AnggotaPage({ searchParams }: { searchParams: Prom
   return (
     <AppShell session={session} active="anggota">
       <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-xl font-bold">Anggota dan iuran {year}</h1>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Link href="/tunggakan" className="btn-ghost">
               Tunggakan
             </Link>
@@ -167,11 +167,11 @@ export default async function AnggotaPage({ searchParams }: { searchParams: Prom
               {canEdit ? (
                 <div className="mt-3 flex gap-4 text-sm">
                   {r.isActive ? (
-                    <Link href={`/anggota/${r.id}/iuran?tahun=${year}`} className="font-semibold underline">
+                    <Link href={`/anggota/${r.id}/iuran?tahun=${year}`} className="link-tap font-semibold underline">
                       Catat iuran
                     </Link>
                   ) : null}
-                  <Link href={`/anggota/${r.id}/ubah`} className="underline">
+                  <Link href={`/anggota/${r.id}/ubah`} className="link-tap underline">
                     Ubah
                   </Link>
                 </div>
@@ -198,7 +198,7 @@ export default async function AnggotaPage({ searchParams }: { searchParams: Prom
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id} className={r.isActive ? "" : "opacity-50"}>
+                <tr key={r.id} className={r.isActive ? "" : "opacity-70"}>
                   <td className="sticky-col whitespace-nowrap font-medium">
                     {r.nomorUrut}. {r.nama}
                   </td>
@@ -206,7 +206,7 @@ export default async function AnggotaPage({ searchParams }: { searchParams: Prom
                   {r.months.map((amount, i) => (
                     <td
                       key={MONTH_NAMES[i]}
-                      className={`text-center ${amount !== null ? "cell-paid" : "opacity-60"}`}
+                      className={`text-center ${amount !== null ? "cell-paid" : "opacity-70"}`}
                       title={`${MONTH_NAMES[i]} ${year}`}
                     >
                       {cellText(amount, year, i + 1, now, monthlyAmount)}
@@ -216,11 +216,11 @@ export default async function AnggotaPage({ searchParams }: { searchParams: Prom
                   {canEdit ? (
                     <td className="whitespace-nowrap">
                       {r.isActive ? (
-                        <Link href={`/anggota/${r.id}/iuran?tahun=${year}`} className="mr-3 font-semibold underline">
+                        <Link href={`/anggota/${r.id}/iuran?tahun=${year}`} className="link-tap mr-3 font-semibold underline">
                           Catat iuran
                         </Link>
                       ) : null}
-                      <Link href={`/anggota/${r.id}/ubah`} className="underline">
+                      <Link href={`/anggota/${r.id}/ubah`} className="link-tap underline">
                         Ubah
                       </Link>
                     </td>

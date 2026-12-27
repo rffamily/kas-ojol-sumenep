@@ -97,7 +97,7 @@ export default function ProfileForms({
             {photoPending ? "Menyimpan..." : "Ganti foto"}
           </button>
           <form action={removeAction}>
-            <button type="submit" className="text-xs underline opacity-70" disabled={removePending}>
+            <button type="submit" className="link-tap text-xs underline opacity-70" disabled={removePending}>
               Hapus foto
             </button>
           </form>
