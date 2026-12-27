@@ -43,7 +43,7 @@ export default function BulkAccounts({ waiting }: { waiting: number }) {
                 onClick={() => setSent((s) => (s.includes(c.memberId) ? s : [...s, c.memberId]))}
                 className={sent.includes(c.memberId) ? "btn-ghost shrink-0" : "btn-small shrink-0"}
               >
-                {sent.includes(c.memberId) ? "Terkirim" : "Kirim WA"}
+                {sent.includes(c.memberId) ? "Sudah dibuka" : "Kirim WA"}
               </a>
             </li>
           ))}

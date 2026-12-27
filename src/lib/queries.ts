@@ -1,6 +1,7 @@
 import { MONTHLY_AMOUNT_KEY, parseMonthlyAmount } from "./monthly-amount";
 import { ANNOUNCEMENT_KEY, parseAnnouncement, type Announcement } from "./announcement";
 import { and, asc, desc, eq, gte, like, lte, or, sql } from "drizzle-orm";
+import { ROLE_LABEL, parseRole } from "./account";
 import { getDb, schema } from "../db/client";
 import { memberStart, type ExpenseRow, type MemberRow, type PaymentRow, type YearMonth } from "./kas";
 import type { LedgerExpense, LedgerPayment } from "./ledger";
@@ -121,6 +122,18 @@ export async function loadPaymentsByTrx(baseCode: string): Promise<MemberPayment
     .from(schema.monthlyPayments)
     .where(or(eq(schema.monthlyPayments.trxCode, baseCode), like(schema.monthlyPayments.trxCode, `${baseCode}-%`)))
     .orderBy(asc(schema.monthlyPayments.month));
+}
+
+/** Peran pencatat satu transaksi iuran, untuk tulisan "Dicatat oleh" di kuitansi. */
+export async function loadRecorderLabel(baseCode: string): Promise<string | undefined> {
+  const [row] = await getDb()
+    .select({ role: schema.users.role })
+    .from(schema.monthlyPayments)
+    .innerJoin(schema.users, eq(schema.users.id, schema.monthlyPayments.recordedByUserId))
+    .where(or(eq(schema.monthlyPayments.trxCode, baseCode), like(schema.monthlyPayments.trxCode, `${baseCode}-%`)))
+    .limit(1);
+  const role = parseRole(row?.role);
+  return role ? ROLE_LABEL[role] : undefined;
 }
 
 export async function loadPayment(id: number): Promise<MemberPayment | null> {

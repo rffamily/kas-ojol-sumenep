@@ -37,7 +37,7 @@ export default function LockToggle() {
     try {
       // Harus lolos verifikasi dulu, baik saat mengaktifkan maupun mematikan.
       await cap!.nativePromise!("RfBiometric", "authenticate", {
-        title: enabled ? "Matikan kunci aplikasi" : "Aktifkan kunci aplikasi",
+        title: enabled ? "Nonaktifkan kunci aplikasi" : "Aktifkan kunci aplikasi",
       });
       const next = !enabled;
       try {
@@ -51,7 +51,7 @@ export default function LockToggle() {
         throw new Error("Pengaturan tidak bisa disimpan.");
       }
       setEnabled(next);
-      setMessage(next ? "Kunci aplikasi aktif." : "Kunci aplikasi dimatikan.");
+      setMessage(next ? "Kunci aplikasi aktif." : "Kunci aplikasi dinonaktifkan.");
     } catch (err) {
       setMessage(err instanceof Error && err.message === "Pengaturan tidak bisa disimpan." ? err.message : "Verifikasi dibatalkan.");
     } finally {
@@ -66,8 +66,8 @@ export default function LockToggle() {
           <p className="font-semibold">Kunci aplikasi</p>
           <p className="text-xs opacity-70">Minta sidik jari atau PIN HP saat aplikasi dibuka.</p>
         </div>
-        <button type="button" className={enabled ? "btn-small" : "btn-ghost"} disabled={busy} onClick={() => void toggle()}>
-          {busy ? "Memeriksa..." : enabled ? "Aktif" : "Mati"}
+        <button type="button" role="switch" aria-checked={enabled} aria-label="Kunci aplikasi" className={enabled ? "btn-small" : "btn-ghost"} disabled={busy} onClick={() => void toggle()}>
+          {busy ? "Memeriksa..." : enabled ? "Aktif" : "Nonaktif"}
         </button>
       </div>
       {message ? (

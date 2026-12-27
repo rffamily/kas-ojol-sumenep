@@ -75,7 +75,7 @@ export async function saveAvatarAction(_prev: FormState, formData: FormData): Pr
       .values({ userId: session.id, data: parsed.base64 })
       .onConflictDoUpdate({ target: schema.userAvatars.userId, set: { data: parsed.base64, updatedAt: new Date() } });
   } catch {
-    return { error: "Fitur foto belum siap. Jalankan workflow Database (tabel dan seed) di GitHub Actions" };
+    return { error: "Fitur ini belum siap. Hubungi developer aplikasi." };
   }
   await writeAudit(session, {
     action: "ubah_foto_akun",

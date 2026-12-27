@@ -24,7 +24,11 @@ export default async function BulkAccountsPage() {
       <div className="mx-auto flex max-w-md flex-col gap-4">
         <h1 className="text-xl font-bold">Akun anggota massal</h1>
         {!linked ? (
-          <p className="card p-4 text-sm">Tabel akun anggota belum siap. Jalankan workflow Database (tabel dan seed) di GitHub Actions.</p>
+          <p className="card p-4 text-sm">
+            {session.role === "developer"
+              ? "Tabel akun anggota belum siap. Jalankan workflow Database (tabel dan seed) di GitHub Actions."
+              : "Fitur ini belum siap. Hubungi developer aplikasi."}
+          </p>
         ) : (
           <>
             <p className="text-sm opacity-70">

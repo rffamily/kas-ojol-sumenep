@@ -110,7 +110,7 @@ export async function markMemberExitAction(_prev: FormState, formData: FormData)
       .values({ memberId: id, exitDate: parsed.date, reason: parsed.reason, createdByUserId: g.session.id })
       .onConflictDoUpdate({ target: schema.memberExits.memberId, set: { exitDate: parsed.date, reason: parsed.reason, createdByUserId: g.session.id } });
   } catch {
-    return { error: "Tabel catatan keluar belum siap. Jalankan workflow Database (tabel dan seed) dulu." };
+    return { error: "Fitur ini belum siap. Hubungi developer aplikasi." };
   }
   await db.update(schema.members).set({ isActive: false }).where(eq(schema.members.id, id));
   await writeAudit(g.session, {

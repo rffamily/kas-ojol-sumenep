@@ -25,6 +25,9 @@ import java.net.URL;
 public class RfUpdatePlugin extends Plugin {
     private static final String ALLOWED_PREFIX =
         "https://github.com/aliimron1909/kas-ojol-sumenep/releases/download/";
+    /** Alamat setelah repo dipindahkan. */
+    private static final String MOVED_PREFIX =
+        "https://github.com/rffamily/kas-ojol-sumenep/releases/download/";
     private static final long MIN_APK_BYTES = 1_000_000L;
 
     private static final Object LOCK = new Object();
@@ -36,7 +39,7 @@ public class RfUpdatePlugin extends Plugin {
     @PluginMethod
     public void start(PluginCall call) {
         final String url = call.getString("url", "");
-        if (url == null || !url.startsWith(ALLOWED_PREFIX)) {
+        if (url == null || !(url.startsWith(ALLOWED_PREFIX) || url.startsWith(MOVED_PREFIX))) {
             call.reject("Alamat pembaruan tidak dikenal.");
             return;
         }

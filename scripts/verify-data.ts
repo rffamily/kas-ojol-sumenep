@@ -4,7 +4,7 @@ import ExcelJS from "exceljs";
 import { formatRupiah, normalizeWhatsapp } from "../src/lib/format";
 import { DEFAULT_MONTHLY_AMOUNT, INITIAL_BALANCE } from "../src/lib/constants";
 import { buildImport, cleanName, importTrxCode, isSummaryRow, parseKasWorkbook } from "../src/lib/import-xlsx";
-import { cleanBody, isNewerBuild, isUserFacing, parseReleaseTag, splitTitle } from "../src/lib/changelog";
+import { canonicalApkUrl, cleanBody, isNewerBuild, isUserFacing, parseReleaseTag, splitTitle } from "../src/lib/changelog";
 import { fileNameFromDisposition, publicLinkMessage, shareMessage, whatsappTextLink } from "../src/lib/export-share";
 import { LOCK_GRACE_MS, LOCK_INIT_SCRIPT, shouldLockOnResume, shouldLockOnStart } from "../src/lib/app-lock";
 import { buildArrearsList, generatePublicToken, isValidTokenShape, tokensEqual, totalOwed } from "../src/lib/transparency";
@@ -388,12 +388,12 @@ async function main() {
     });
     const lines = text.split("\n");
     assert.equal(lines[0], "🧾 *BUKTI SETORAN KAS OJOL SUMENEP*");
-    assert.equal(lines[2], "No. TRX     : TRX-20261213-ABCDE");
-    assert.equal(lines[3], "Tanggal     : 13 Desember 2026");
-    assert.equal(lines[4], "Nama        : Achmad (Gojek)");
-    assert.equal(lines[5], "Bulan Bayar : Januari - Maret 2026");
-    assert.equal(lines[6], "Nominal     : Rp 15.000");
-    assert.equal(lines[7], "Status      : LUNAS");
+    assert.equal(lines[2], "No. TRX: TRX-20261213-ABCDE");
+    assert.equal(lines[3], "Tanggal: 13 Desember 2026");
+    assert.equal(lines[4], "Nama: Achmad (Gojek)");
+    assert.equal(lines[5], "Bulan Bayar: Januari - Maret 2026");
+    assert.equal(lines[6], "Nominal: Rp 15.000");
+    assert.equal(lines[7], "Status: Diterima");
     assert.equal(lines[8], "Sisa Tunggakan: Lunas");
     assert.equal(lines[9], "Dicatat oleh: Bendahara");
     assert.equal(lines[11], "Terima kasih atas partisipasinya.");
@@ -637,6 +637,11 @@ async function main() {
     assert.ok(plugin.includes('name = "RfUpdate"'));
     assert.ok(plugin.includes("https://github.com/aliimron1909/kas-ojol-sumenep/releases/download/"));
     assert.ok(plugin.includes("canRequestPackageInstalls"));
+    assert.ok(plugin.includes("https://github.com/rffamily/kas-ojol-sumenep/releases/download/"));
+    const tail = "kas-ojol-sumenep/releases/download/native-v1.3.1-85/kas-ojol-sumenep-v1.3.1.apk";
+    assert.equal(canonicalApkUrl(`https://github.com/rffamily/${tail}`), `https://github.com/aliimron1909/${tail}`);
+    assert.equal(canonicalApkUrl(`https://github.com/aliimron1909/${tail}`), `https://github.com/aliimron1909/${tail}`);
+    assert.equal(canonicalApkUrl(`https://github.com/orang-lain/${tail}`), `https://github.com/orang-lain/${tail}`);
     const wf = readFileSync(".github/workflows/native.yml", "utf8");
     assert.ok(wf.includes("REQUEST_INSTALL_PACKAGES"));
     assert.ok(wf.includes("rf_updates"));
@@ -945,8 +950,8 @@ async function main() {
   });
 
   await check("pengingat notifikasi: isi sesuai tunggakan dan kode native terpasang", () => {
-    assert.equal(reminderNotification(0, 0), null);
-    const n = reminderNotification(2, 10000)!;
+    assert.equal(reminderNotification(0, 0, "27 Desember 2026"), null);
+    const n = reminderNotification(2, 10000, "27 Desember 2026")!;
     assert.ok(n.body.includes("2 bulan") && n.body.includes(formatRupiah(10000)));
     assert.equal(NOTIFY_DAYS, "1,10,20");
     const plugin = readFileSync("android-native-patch/java/RfNotifyPlugin.java", "utf8");

@@ -47,8 +47,11 @@ export default function ImportPanel() {
           Pilih berkas Kas Ojol Sumenep.xlsx. Anggota baru ditambah dan nama yang berbeda diperbarui. Iuran hasil impor lama diganti
           dengan isi berkas. Iuran yang dicatat manual lewat aplikasi tidak diubah.
         </p>
+        <label htmlFor="berkas-impor" className="text-sm font-medium">
+          Berkas Excel (.xlsx)
+        </label>
         <input
-          aria-label="Berkas Excel untuk diimpor"
+          id="berkas-impor"
           type="file"
           accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
           onChange={(e) => {

@@ -14,7 +14,7 @@ export async function logoutAllAction(_prev: FormState, _formData: FormData): Pr
   try {
     await setSetting(sessionRevokeKey(session.id), String(Date.now()));
   } catch {
-    return { error: "Fitur belum siap. Jalankan workflow Database (tabel dan seed) di GitHub Actions" };
+    return { error: "Fitur ini belum siap. Hubungi developer aplikasi." };
   }
   await createSession(session);
   await writeAudit(session, {

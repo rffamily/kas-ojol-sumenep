@@ -34,6 +34,17 @@ export function cleanBody(body: string | null | undefined): string {
     .trim();
 }
 
+/**
+ * Aplikasi Android yang sudah terpasang hanya menerima alamat unduhan akun lama.
+ * Setelah repo dipindahkan, GitHub memberi alamat akun baru; kembalikan ke alamat lama (GitHub meneruskannya).
+ */
+export function canonicalApkUrl(url: string): string {
+  return url.replace(
+    /^https:\/\/github\.com\/rffamily\/kas-ojol-sumenep\/releases\/download\//,
+    `https://github.com/${GITHUB_REPO}/releases/download/`,
+  );
+}
+
 /** Tag rilis APK: native-v1.0.0-12 -> versionCode 212 (200 + nomor run). */
 export function parseReleaseTag(tag: string): { version: string; run: number; versionCode: number } | null {
   const m = /^native-v(\d+\.\d+\.\d+)-(\d+)$/.exec(tag);
