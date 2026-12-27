@@ -24,7 +24,7 @@ export default async function LoginPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/icons/icon-192.png" alt="" width={96} height={96} className="mx-auto mb-3 h-24 w-24 rounded-3xl shadow-lg" />
         <h1 className="text-2xl font-bold">{APP_NAME}</h1>
-        <p className="mt-1 text-sm opacity-70">Masuk untuk melihat kas</p>
+        <p className="mt-1 text-sm opacity-70">Masuk dengan akun pengurus atau anggota</p>
       </div>
       <LoginForm />
       <p className="text-center text-sm opacity-80">

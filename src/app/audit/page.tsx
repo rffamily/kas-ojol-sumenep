@@ -44,7 +44,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
                   <span className="badge badge-muted">{ROLE_LABEL[r.actorRole] ?? r.actorRole}</span>
                 </div>
                 <p className="mt-1 break-words text-sm">{r.summary}</p>
-                <p className="mt-0.5 text-xs opacity-60">oleh {r.actorUsername}</p>
+                <p className="mt-0.5 text-xs opacity-70">oleh {r.actorUsername}</p>
               </li>
             ))}
           </ul>
@@ -53,7 +53,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
         {info.pages > 1 ? (
           <nav className="flex items-center justify-between text-sm" aria-label="Halaman">
             {info.page > 1 ? (
-              <Link href={`/audit?hal=${info.page - 1}`} className="underline">
+              <Link href={`/audit?hal=${info.page - 1}`} className="link-tap underline">
                 Lebih baru
               </Link>
             ) : (
@@ -63,7 +63,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
               Halaman {info.page} dari {info.pages}
             </span>
             {info.page < info.pages ? (
-              <Link href={`/audit?hal=${info.page + 1}`} className="underline">
+              <Link href={`/audit?hal=${info.page + 1}`} className="link-tap underline">
                 Lebih lama
               </Link>
             ) : (

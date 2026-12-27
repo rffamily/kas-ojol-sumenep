@@ -59,10 +59,11 @@ export default function PaymentForm({
                 <span className="text-xs font-semibold">✓ {shortAmount(paidAmount)}</span>
               </div>
             ) : (
-              <label key={label} className="month-chip cursor-pointer py-2 has-[:checked]:border-[var(--accent)] has-[:checked]:bg-[var(--ok-bg)]">
-                <input type="checkbox" name="bulan" value={month} defaultChecked={month === defaultMonth} className="sr-only" />
+              <label key={label} className="month-chip min-h-[3.25rem] cursor-pointer py-2 has-[:checked]:border-2 has-[:checked]:border-[var(--accent)] has-[:checked]:bg-[var(--ok-bg)] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--accent)]">
+                <input type="checkbox" name="bulan" value={month} defaultChecked={month === defaultMonth} className="peer sr-only" />
                 <span className="text-[10px] opacity-70">{label}</span>
-                <span className="text-xs font-semibold">{month < firstMonth ? "-" : "Pilih"}</span>
+                <span className="text-xs font-semibold peer-checked:hidden">{month < firstMonth ? "-" : "Pilih"}</span>
+                <span className="hidden text-xs font-bold text-[var(--accent)] peer-checked:block">✓ Dipilih</span>
               </label>
             );
           })}

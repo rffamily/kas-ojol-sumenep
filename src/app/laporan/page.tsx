@@ -38,9 +38,9 @@ export default async function LaporanPage({ searchParams }: { searchParams: Prom
   return (
     <AppShell session={session} active="riwayat">
       <div className="flex flex-col gap-4">
-        <div className="flex items-end justify-between gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <h1 className="text-xl font-bold">Laporan bulanan</h1>
-          <span className="flex gap-2">
+          <span className="flex flex-wrap gap-2">
             <Link href="/rekap" className="btn-ghost">
               Rekap tahunan
             </Link>

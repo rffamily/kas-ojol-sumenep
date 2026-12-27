@@ -49,7 +49,7 @@ export default function MemberForm({ member }: { member?: MemberValues }) {
         </select>
       </label>
       {member ? (
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex min-h-[2.75rem] items-center gap-2 text-sm">
           <input name="isActive" type="checkbox" defaultChecked={member.isActive} />
           Anggota aktif
         </label>
@@ -62,7 +62,7 @@ export default function MemberForm({ member }: { member?: MemberValues }) {
       <button type="submit" disabled={pending} className="btn">
         {pending ? "Menyimpan..." : "Simpan"}
       </button>
-      <Link href="/anggota" className="text-center text-sm underline">
+      <Link href="/anggota" className="link-tap text-center text-sm underline">
         Batal
       </Link>
     </form>

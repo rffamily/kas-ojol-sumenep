@@ -41,13 +41,14 @@ export default function ImportPanel() {
 
   return (
     <details className="card p-4">
-      <summary className="cursor-pointer text-sm font-semibold">Impor Excel (khusus developer)</summary>
+      <summary className="min-h-[2.75rem] cursor-pointer content-center text-sm font-semibold">Impor Excel (khusus developer)</summary>
       <div className="mt-3 flex flex-col gap-3">
         <p className="text-xs opacity-70">
           Pilih berkas Kas Ojol Sumenep.xlsx. Anggota baru ditambah dan nama yang berbeda diperbarui. Iuran hasil impor lama diganti
           dengan isi berkas. Iuran yang dicatat manual lewat aplikasi tidak diubah.
         </p>
         <input
+          aria-label="Berkas Excel untuk diimpor"
           type="file"
           accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
           onChange={(e) => {

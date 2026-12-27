@@ -10,22 +10,20 @@
   color-scheme: light;
   --bg: #e7f5ef;
   --fg: #0f2a22;
-  --card: rgba(255, 255, 255, 0.55);
-  --card-hi: rgba(255, 255, 255, 0.75);
+  --card: rgba(255, 255, 255, 0.72);
+  --card-hi: rgba(255, 255, 255, 0.85);
   --card-edge: rgba(255, 255, 255, 0.7);
   --card-spec: rgba(255, 255, 255, 0.9);
   --shadow: 0 8px 30px rgba(15, 80, 55, 0.12);
   --border: rgba(15, 42, 34, 0.14);
   --field: rgba(255, 255, 255, 0.55);
-  --accent: #0f8a5f;
+  --accent: #0a6b48;
   --accent-fg: #ffffff;
-  --warn: #d9692a;
+  --warn: #9a430f;
   --ok-bg: rgba(15, 138, 95, 0.14);
-  --warn-bg: rgba(217, 105, 42, 0.16);
+  --warn-bg: rgba(217, 105, 42, 0.14);
   --bar: rgba(255, 255, 255, 0.7);
-  --blob-1: rgba(43, 179, 129, 0.45);
-  --blob-2: rgba(90, 170, 230, 0.35);
-  --blob-3: rgba(240, 200, 90, 0.3);
+  --blob-1: rgba(43, 179, 129, 0.2);
 }
 
 :root[data-theme="dark"] {
@@ -39,15 +37,13 @@
   --shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
   --border: rgba(230, 244, 238, 0.16);
   --field: rgba(255, 255, 255, 0.06);
-  --accent: #2bb381;
+  --accent: #3cc492;
   --accent-fg: #04140e;
   --warn: #f0a05a;
-  --ok-bg: rgba(43, 179, 129, 0.2);
-  --warn-bg: rgba(240, 160, 90, 0.2);
+  --ok-bg: rgba(43, 179, 129, 0.16);
+  --warn-bg: rgba(240, 160, 90, 0.16);
   --bar: rgba(10, 26, 21, 0.7);
-  --blob-1: rgba(43, 179, 129, 0.28);
-  --blob-2: rgba(60, 120, 200, 0.22);
-  --blob-3: rgba(200, 150, 60, 0.14);
+  --blob-1: rgba(43, 179, 129, 0.14);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -62,15 +58,13 @@
     --shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
     --border: rgba(230, 244, 238, 0.16);
     --field: rgba(255, 255, 255, 0.06);
-    --accent: #2bb381;
+    --accent: #3cc492;
     --accent-fg: #04140e;
     --warn: #f0a05a;
-    --ok-bg: rgba(43, 179, 129, 0.2);
-    --warn-bg: rgba(240, 160, 90, 0.2);
+    --ok-bg: rgba(43, 179, 129, 0.16);
+    --warn-bg: rgba(240, 160, 90, 0.16);
     --bar: rgba(10, 26, 21, 0.7);
-    --blob-1: rgba(43, 179, 129, 0.28);
-    --blob-2: rgba(60, 120, 200, 0.22);
-    --blob-3: rgba(200, 150, 60, 0.14);
+    --blob-1: rgba(43, 179, 129, 0.14);
   }
 }
 
@@ -78,9 +72,7 @@ body {
   color: var(--fg);
   background-color: var(--bg);
   background-image:
-    radial-gradient(60rem 40rem at 10% -10%, var(--blob-1), transparent 60%),
-    radial-gradient(50rem 40rem at 100% 20%, var(--blob-2), transparent 60%),
-    radial-gradient(50rem 40rem at 30% 110%, var(--blob-3), transparent 60%);
+    radial-gradient(60rem 40rem at 10% -10%, var(--blob-1), transparent 60%);
   background-attachment: fixed;
 }
 
@@ -98,8 +90,7 @@ html[data-kunci="1"] body > *:not(.lock-overlay) {
   padding: 1rem;
   background-color: var(--bg);
   background-image:
-    radial-gradient(60rem 40rem at 10% -10%, var(--blob-1), transparent 60%),
-    radial-gradient(50rem 40rem at 100% 20%, var(--blob-2), transparent 60%);
+    radial-gradient(60rem 40rem at 10% -10%, var(--blob-1), transparent 60%);
 }
 
 @layer components {
@@ -118,8 +109,6 @@ html[data-kunci="1"] body > *:not(.lock-overlay) {
       color-mix(in srgb, var(--bg) 60%, transparent) 70%,
       transparent
     );
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
     -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
     mask-image: linear-gradient(to bottom, #000 65%, transparent);
   }
@@ -128,8 +117,6 @@ html[data-kunci="1"] body > *:not(.lock-overlay) {
     border: 1px solid var(--card-edge);
     border-radius: 1.25rem;
     box-shadow: var(--shadow), inset 0 1px 0 var(--card-spec);
-    backdrop-filter: blur(22px) saturate(1.6);
-    -webkit-backdrop-filter: blur(22px) saturate(1.6);
   }
   .field {
     background: var(--field);
@@ -139,6 +126,10 @@ html[data-kunci="1"] body > *:not(.lock-overlay) {
     color: inherit;
   }
   .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(15, 138, 95, 0.3);
     background: var(--accent);
     color: var(--accent-fg);
@@ -146,10 +137,34 @@ html[data-kunci="1"] body > *:not(.lock-overlay) {
     padding: 0.65rem 1rem;
     font-weight: 600;
   }
-  .btn:disabled {
-    opacity: 0.6;
+  .btn:active:not(:disabled),
+  .btn-small:active:not(:disabled),
+  .btn-ghost:active:not(:disabled),
+  .fab:active,
+  .fab-item:active,
+  .arrow-btn:active,
+  .icon-btn:active {
+    transform: scale(0.97);
+  }
+  .btn:hover:not(:disabled),
+  .btn-small:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--ok-bg);
+  }
+  .link-tap {
+    display: inline-flex;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    align-items: center;
+    justify-content: center;
   }
   .btn-small {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
     background: var(--accent);
     color: var(--accent-fg);
     border-radius: 0.75rem;
@@ -158,6 +173,10 @@ html[data-kunci="1"] body > *:not(.lock-overlay) {
     font-weight: 600;
   }
   .btn-ghost {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
     border: 1px solid var(--border);
     border-radius: 0.75rem;
     padding: 0.35rem 0.8rem;
@@ -185,7 +204,7 @@ html[data-kunci="1"] body > *:not(.lock-overlay) {
     padding: 0.5rem 0.25rem;
     font-size: 0.625rem;
     font-weight: 600;
-    opacity: 0.65;
+    opacity: 0.75;
     transition: opacity 0.15s, background 0.15s;
   }
   @media (min-width: 1024px) {
@@ -213,8 +232,8 @@ html[data-kunci="1"] body > *:not(.lock-overlay) {
   }
   .icon-btn {
     display: inline-flex;
-    height: 2.25rem;
-    width: 2.25rem;
+    height: 2.75rem;
+    width: 2.75rem;
     align-items: center;
     justify-content: center;
     border-radius: 0.75rem;
@@ -310,8 +329,8 @@ html[data-kunci="1"] body > *:not(.lock-overlay) {
   }
   .arrow-btn {
     display: inline-flex;
-    height: 2rem;
-    width: 2rem;
+    height: 2.75rem;
+    width: 2.75rem;
     align-items: center;
     justify-content: center;
     border: 1px solid var(--border);
@@ -319,4 +338,30 @@ html[data-kunci="1"] body > *:not(.lock-overlay) {
     font-size: 1.3rem;
     line-height: 1;
   }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  select,
+  summary,
+  label:has(input[type="checkbox"]),
+  input[type="checkbox"] {
+    cursor: pointer;
+  }
+}
+
+/* Bulan pada grafik: penanda fokus keyboard. */
+.chart-month:focus {
+  outline: none;
+}
+.chart-month:focus-visible > rect:first-of-type {
+  stroke: var(--accent);
+  stroke-width: 2;
 }

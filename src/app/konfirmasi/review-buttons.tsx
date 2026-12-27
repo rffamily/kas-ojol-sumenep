@@ -22,7 +22,7 @@ export default function ReviewButtons({ id }: { id: number }) {
         </form>
         <form action={rejectAction} className="flex items-center gap-2">
           <input type="hidden" name="id" value={id} />
-          <input name="alasan" maxLength={200} placeholder="Alasan tolak" className="field !py-1 text-xs" />
+          <input name="alasan" maxLength={200} placeholder="Alasan tolak" aria-label="Alasan tolak" className="field !py-1 text-xs" />
           <button type="submit" disabled={approving || rejecting || !!done} className="btn-ghost">
             Tolak
           </button>

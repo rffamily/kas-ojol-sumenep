@@ -42,7 +42,7 @@ export default async function TunggakanPage() {
         <div className="card p-4">
           <p className="text-sm opacity-70">Total belum dibayar tahun {now.year}</p>
           <p className="mt-1 text-2xl font-bold">{formatRupiah(total)}</p>
-          <p className="mt-1 text-xs opacity-60">{arrears.length} anggota aktif menunggak.</p>
+          <p className="mt-1 text-xs opacity-70">{arrears.length} anggota aktif menunggak.</p>
         </div>
         {arrears.length > 0 ? <ReminderTools groupText={groupText} items={items} dayKey={reminderDayKey(dayIso)} /> : null}
         {arrears.length === 0 ? (

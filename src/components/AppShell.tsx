@@ -8,14 +8,14 @@ import UserAvatar from "./UserAvatar";
 
 const ROLE_LABEL = { bendahara: "Bendahara", ketua: "Ketua", pengawas: "Pengawas", developer: "Developer", anggota: "Anggota" } as const;
 const NAV = [
-  { key: "dashboard", href: "/", label: "Dashboard", title: "Dashboard" },
+  { key: "dashboard", href: "/", label: "Beranda", title: "Beranda" },
   { key: "anggota", href: "/anggota", label: "Anggota", title: "Anggota" },
   { key: "riwayat", href: "/riwayat", label: "Riwayat", title: "Riwayat" },
-  { key: "audit", href: "/audit", label: "Audit", title: "Audit" },
+  { key: "audit", href: "/audit", label: "Log audit", title: "Log audit" },
   { key: "akun", href: "/ubah-password", label: "Akun", title: "Akun" },
 ] as const;
 const MEMBER_NAV = [
-  { key: "dashboard", href: "/", label: "Dashboard", title: "Dashboard" },
+  { key: "dashboard", href: "/", label: "Beranda", title: "Beranda" },
   { key: "saya", href: "/saya", label: "Data saya", title: "Data saya" },
   { key: "akun", href: "/ubah-password", label: "Akun", title: "Akun" },
 ] as const;
@@ -121,8 +121,8 @@ export default function AppShell({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icons/icon-192.png" alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded-xl shadow-sm lg:hidden" />
             <div className="min-w-0">
-              <h1 className="truncate text-lg font-extrabold leading-tight tracking-tight lg:text-3xl">{title}</h1>
-              <p className="truncate text-[11px] font-medium opacity-60 lg:mt-1 lg:text-sm">{TODAY.format(new Date())}</p>
+              <p className="truncate text-lg font-extrabold leading-tight tracking-tight lg:text-3xl">{title}</p>
+              <p className="truncate text-[11px] font-medium opacity-70 lg:mt-1 lg:text-sm">{TODAY.format(new Date())}</p>
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
@@ -148,10 +148,10 @@ export default function AppShell({
         </div>
       </header>
 
-      <div className="mx-auto max-w-5xl px-4 py-4 lg:max-w-6xl lg:px-8 lg:py-6">
+      <main className="mx-auto max-w-5xl px-4 py-4 lg:max-w-6xl lg:px-8 lg:py-6">
         <UpdateBanner />
         {children}
-      </div>
+      </main>
 
       <nav
         className="pointer-events-none fixed inset-x-0 bottom-0 z-20 px-3 lg:inset-y-0 lg:right-auto lg:w-72 lg:p-4"
@@ -164,7 +164,7 @@ export default function AppShell({
             <img src="/icons/icon-192.png" alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-xl shadow-md" />
             <div className="min-w-0">
               <p className="truncate text-base font-extrabold leading-tight tracking-tight">Kas Ojol Sumenep</p>
-              <p className="text-xs opacity-60">Buku kas iuran</p>
+              <p className="text-xs opacity-70">Buku kas iuran</p>
             </div>
           </div>
           <div className={`grid gap-1 ${nav.length === 3 ? "grid-cols-3" : "grid-cols-5"} lg:flex lg:flex-col`}>
@@ -185,7 +185,7 @@ export default function AppShell({
               <UserAvatar userId={session.id} initials={initials(session.name)} size={40} />
               <span className="min-w-0">
                 <span className="block truncate text-sm font-semibold">{session.name}</span>
-                <span className="block text-xs opacity-60">{ROLE_LABEL[session.role]}</span>
+                <span className="block text-xs opacity-70">{ROLE_LABEL[session.role]}</span>
               </span>
             </Link>
             <div className="flex items-center justify-between gap-2">

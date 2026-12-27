@@ -49,10 +49,10 @@ export default async function PaymentPage({
             {member.nomorUrut}. {member.nama} · {PLATFORM_LABEL[member.platform]} · Tahun {year}
           </p>
           <p className="mt-1 flex gap-3 text-xs">
-            <Link href={`/anggota/${memberId}/iuran?tahun=${year - 1}`} className="underline">
+            <Link href={`/anggota/${memberId}/iuran?tahun=${year - 1}`} className="link-tap underline">
               {year - 1}
             </Link>
-            <Link href={`/anggota/${memberId}/iuran?tahun=${year + 1}`} className="underline">
+            <Link href={`/anggota/${memberId}/iuran?tahun=${year + 1}`} className="link-tap underline">
               {year + 1}
             </Link>
           </p>
@@ -84,11 +84,11 @@ export default async function PaymentPage({
                     <p className="font-medium">
                       {MONTH_NAMES[p.month - 1]} · {formatRupiah(p.amount)}
                     </p>
-                    <p className="truncate text-xs opacity-60">{p.trxCode}</p>
+                    <p className="truncate text-xs opacity-70">{p.trxCode}</p>
                   </div>
                   <div className="flex items-center gap-3">
                     {TRX_PATTERN.test(baseTrxCode(p.trxCode)) ? (
-                      <Link href={`/anggota/${memberId}/bukti?trx=${baseTrxCode(p.trxCode)}`} className="text-sm underline">
+                      <Link href={`/anggota/${memberId}/bukti?trx=${baseTrxCode(p.trxCode)}`} className="link-tap text-sm underline">
                         Bukti
                       </Link>
                     ) : null}
@@ -100,7 +100,7 @@ export default async function PaymentPage({
           )}
         </section>
 
-        <Link href="/anggota" className="text-center text-sm underline">
+        <Link href="/anggota" className="link-tap text-center text-sm underline">
           Kembali ke daftar anggota
         </Link>
       </div>

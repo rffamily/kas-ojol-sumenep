@@ -99,7 +99,7 @@ export default function UpdateFlow({ update, onClose, bare = false }: { update: 
             </button>
           ) : null}
           {phase !== "mengunduh" && onClose ? (
-            <button type="button" onClick={onClose} className="btn-ghost" aria-label="Tutup">
+            <button type="button" onClick={onClose} className="btn-ghost">
               Nanti
             </button>
           ) : null}

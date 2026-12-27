@@ -22,7 +22,7 @@ export default function AnnouncementBanner({ text, by, at }: { text: string; by:
         <p className="text-xs font-semibold opacity-80">Pengumuman pengurus</p>
         <button
           type="button"
-          className="text-xs underline opacity-70"
+          className="link-tap text-xs underline opacity-70"
           onClick={() => {
             try {
               localStorage.setItem(key, "1");
@@ -36,7 +36,7 @@ export default function AnnouncementBanner({ text, by, at }: { text: string; by:
         </button>
       </div>
       <p className="whitespace-pre-line">{text}</p>
-      {by ? <p className="text-xs opacity-60">{by}</p> : null}
+      {by ? <p className="text-xs opacity-70">{by}</p> : null}
     </div>
   );
 }

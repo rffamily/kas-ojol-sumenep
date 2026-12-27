@@ -74,7 +74,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
   const Actions = ({ r }: { r: LedgerRow }) =>
     canEdit && r.type === "keluar" ? (
       <span className="flex items-center gap-3">
-        <Link href={`/kas-keluar/${r.refId}/ubah`} className="text-sm underline">
+        <Link href={`/kas-keluar/${r.refId}/ubah`} className="link-tap text-sm underline">
           Ubah
         </Link>
         <DeleteExpenseButton expenseId={r.refId} label={r.trxCode} />
@@ -140,7 +140,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
             <li key={r.key} className="card p-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs opacity-60">
+                  <p className="text-xs opacity-70">
                     {formatShortDate(r.date)} · {r.trxCode}
                   </p>
                   <p className="mt-0.5 break-words text-sm font-medium">{r.uraian}</p>
@@ -215,7 +215,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
         {pageInfo.pages > 1 ? (
           <nav className="flex items-center justify-between text-sm" aria-label="Halaman">
             {pageInfo.page > 1 ? (
-              <Link href={`/riwayat?${query({ hal: String(pageInfo.page - 1) })}`} className="underline">
+              <Link href={`/riwayat?${query({ hal: String(pageInfo.page - 1) })}`} className="link-tap underline">
                 Sebelumnya
               </Link>
             ) : (
@@ -225,7 +225,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
               Halaman {pageInfo.page} dari {pageInfo.pages}
             </span>
             {pageInfo.page < pageInfo.pages ? (
-              <Link href={`/riwayat?${query({ hal: String(pageInfo.page + 1) })}`} className="underline">
+              <Link href={`/riwayat?${query({ hal: String(pageInfo.page + 1) })}`} className="link-tap underline">
                 Berikutnya
               </Link>
             ) : (

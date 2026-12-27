@@ -40,6 +40,7 @@ export default async function AkunPage() {
 
   return (
     <AppShell session={session} active="akun">
+      <h1 className="sr-only">Akun</h1>
       <div className="mx-auto flex max-w-md flex-col gap-4">
         <AccountCard
           userId={session.id}

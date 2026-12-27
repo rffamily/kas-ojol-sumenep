@@ -49,7 +49,7 @@ export default async function MemberAccountPage({ params }: { params: Promise<{ 
         ) : (
           <CreateMemberAccountForm memberId={memberId} nama={member.nama} number={number} suggestedUsername={suggestUsername(member.nama, member.nomorUrut)} />
         )}
-        <Link href="/anggota" className="text-center text-sm underline">
+        <Link href="/anggota" className="link-tap text-center text-sm underline">
           Kembali ke daftar anggota
         </Link>
       </div>

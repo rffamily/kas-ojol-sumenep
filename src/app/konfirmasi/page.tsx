@@ -29,9 +29,9 @@ function Item({ p, canDecide, amount }: { p: ProofRow; canDecide: boolean; amoun
       </p>
       {p.note ? <p className="text-xs opacity-70">Catatan: {p.note}</p> : null}
       {p.reviewNote ? <p className="text-xs opacity-70">Alasan tolak: {p.reviewNote}</p> : null}
-      <p className="text-xs opacity-50">Dikirim {formatDateTimeWib(p.createdAt)} WIB</p>
+      <p className="text-xs opacity-70">Dikirim {formatDateTimeWib(p.createdAt)} WIB</p>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/api/bukti-transfer/${p.id}`} alt="Bukti transfer" loading="lazy" className="max-h-72 rounded-lg border border-black/10 object-contain" />
+      <img src={`/api/bukti-transfer/${p.id}`} alt="Bukti transfer" loading="lazy" className="max-h-72 rounded-lg border border-[var(--border)] object-contain" />
       {p.status === "pending" && canDecide ? <ReviewButtons id={p.id} /> : null}
     </li>
   );
@@ -63,7 +63,11 @@ export default async function KonfirmasiPage() {
           </Link>
         </div>
         {!ready ? (
-          <p className="card p-4 text-sm">Fitur belum siap. Jalankan workflow Database (tabel dan seed) di GitHub Actions.</p>
+          <p className="card p-4 text-sm">
+            {session.role === "developer"
+              ? "Tabel belum siap. Jalankan workflow Database (tabel dan seed) di GitHub Actions."
+              : "Halaman ini belum bisa dimuat. Coba lagi; bila tetap gagal, hubungi developer."}
+          </p>
         ) : (
           <>
             <p className="text-sm opacity-70">Bukti dikirim anggota dari akunnya. Cocokkan dengan mutasi rekening, lalu setujui agar iuran tercatat sebagai kas masuk.</p>
