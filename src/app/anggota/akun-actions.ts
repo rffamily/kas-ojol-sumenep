@@ -51,7 +51,7 @@ export async function createMemberAccountAction(_prev: AccountFormState, formDat
     await db.insert(schema.memberAccounts).values({ userId: created.id, memberId });
   } catch {
     await db.delete(schema.users).where(eq(schema.users.id, created.id));
-    return { error: "Tabel akun anggota belum siap. Jalankan workflow Database (tabel dan seed) dulu." };
+    return { error: "Fitur ini belum siap. Hubungi developer aplikasi." };
   }
   await writeAudit(session, {
     action: "tambah_akun_anggota",
@@ -110,7 +110,7 @@ export async function createBulkAccountsAction(_prev: BulkState, _formData: Form
   const session = await requireManager();
   if (!session) return { error: "Hanya bendahara dan developer yang boleh membuat akun anggota" };
   const linked = await loadMembersWithAccount();
-  if (!linked) return { error: "Tabel akun anggota belum siap. Jalankan workflow Database (tabel dan seed) dulu." };
+  if (!linked) return { error: "Fitur ini belum siap. Hubungi developer aplikasi." };
 
   const all = (await loadMembers()).filter((m) => m.isActive && !linked.has(m.id));
   const batch = all.slice(0, BULK_BATCH_SIZE);

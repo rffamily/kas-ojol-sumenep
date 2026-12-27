@@ -61,10 +61,19 @@ export function ResetMemberPasswordForm({ memberId, nama, number, username }: { 
   const [state, action, pending] = useActionState(resetMemberPasswordAction, initial);
   const [password, setPassword] = useState(() => generatePassword());
   return (
-    <form action={action} className="card flex flex-col gap-3 p-4">
+    <form
+      action={action}
+      onSubmit={(e) => {
+        if (!window.confirm(`Ganti kata sandi akun @${username}? Sandi lama tidak bisa dipakai lagi.`)) e.preventDefault();
+      }}
+      className="card flex flex-col gap-3 p-4"
+    >
       <h2 className="text-sm font-semibold">Ganti kata sandi (lupa sandi)</h2>
       <input type="hidden" name="memberId" value={memberId} />
-      <input name="password" value={password} onChange={(e) => setPassword(e.target.value)} required className="field" aria-label="Kata sandi baru" />
+      <label className="text-xs opacity-70">
+        Kata sandi baru
+        <input name="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} className="field mt-1" />
+      </label>
       <Result state={state} number={number} nama={nama} username={username} password={password} />
       <button type="submit" disabled={pending} className="btn">
         {pending ? "Menyimpan..." : "Ganti kata sandi"}

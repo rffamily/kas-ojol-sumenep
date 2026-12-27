@@ -26,7 +26,7 @@ export async function saveAnnouncementAction(_prev: FormState, formData: FormDat
         serializeAnnouncement({ text: parsed.text, by: `${session.name} (${ROLE_LABEL[session.role]})`, at: new Date().toISOString() }),
       );
     } catch {
-      return { error: "Fitur belum siap. Jalankan workflow Database (tabel dan seed) di GitHub Actions" };
+      return { error: "Fitur ini belum siap. Hubungi developer aplikasi." };
     }
     await writeAudit(session, { action: "ubah_pengumuman", targetTable: "app_settings", targetId: ANNOUNCEMENT_KEY, summary: "Memasang atau mengubah pengumuman" });
     revalidatePath("/", "layout");

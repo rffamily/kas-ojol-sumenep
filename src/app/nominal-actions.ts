@@ -25,7 +25,7 @@ export async function setMonthlyAmountAction(_prev: FormState, formData: FormDat
   try {
     await setSetting(MONTHLY_AMOUNT_KEY, String(parsed.amount));
   } catch {
-    return { error: "Gagal menyimpan. Jalankan workflow Database (tabel dan seed) dulu." };
+    return { error: "Gagal menyimpan. Coba lagi, atau hubungi developer aplikasi." };
   }
   await writeAudit(session, {
     action: "ubah_nominal_iuran",

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import AppShell from "../../../../components/AppShell";
+import ConfirmForm from "../../../../components/ConfirmForm";
+import SubmitButton from "../../../../components/SubmitButton";
 import { getStaffSession } from "../../../../lib/auth";
 import { normalizeWhatsapp } from "../../../../lib/format";
 import { suggestUsername } from "../../../../lib/member-account";
@@ -37,12 +39,13 @@ export default async function MemberAccountPage({ params }: { params: Promise<{ 
                 <p className="truncate font-medium">@{account.username}</p>
                 <p className="text-xs opacity-70">{account.isActive ? "Akun aktif" : "Akun nonaktif"}</p>
               </div>
-              <form action={toggleMemberAccountAction}>
+              <ConfirmForm
+                action={toggleMemberAccountAction}
+                message={account.isActive ? `Nonaktifkan akun @${account.username}? Anggota ini tidak bisa masuk sampai diaktifkan lagi.` : null}
+              >
                 <input type="hidden" name="memberId" value={memberId} />
-                <button type="submit" className="btn-ghost">
-                  {account.isActive ? "Nonaktifkan" : "Aktifkan"}
-                </button>
-              </form>
+                <SubmitButton className="btn-ghost">{account.isActive ? "Nonaktifkan" : "Aktifkan"}</SubmitButton>
+              </ConfirmForm>
             </div>
             <ResetMemberPasswordForm memberId={memberId} nama={member.nama} number={number} username={account.username} />
           </>
