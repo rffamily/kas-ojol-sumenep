@@ -35,7 +35,11 @@ export default async function SpecialListPage() {
         <h1 className="text-xl font-bold">Iuran khusus</h1>
         <p className="text-sm opacity-70">Iuran insidental (santunan, THR, dan sejenisnya). Dana dicatat terpisah dan tidak menambah saldo kas bulanan.</p>
         {missing ? (
-          <p className="card p-4 text-sm">Tabel iuran khusus belum dibuat. Jalankan workflow Database (tabel dan seed) di GitHub.</p>
+          <p className="card p-4 text-sm">
+            {session.role === "developer"
+              ? "Tabel belum siap. Jalankan workflow Database (tabel dan seed) di GitHub Actions."
+              : "Halaman ini belum bisa dimuat. Coba lagi; bila tetap gagal, hubungi developer."}
+          </p>
         ) : rows.length === 0 ? (
           <p className="card p-4 text-sm opacity-70">Belum ada iuran khusus.</p>
         ) : (

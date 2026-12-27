@@ -28,7 +28,7 @@ export async function createSpecialAction(_prev: FormState, formData: FormData):
       .returning({ id: schema.specialContributions.id });
     id = rows[0]?.id;
   } catch {
-    return { error: "Tabel iuran khusus belum siap. Jalankan workflow Database (tabel dan seed) dulu." };
+    return { error: "Gagal menyimpan iuran khusus. Coba lagi; bila tetap gagal, hubungi developer." };
   }
   await writeAudit(session, {
     action: "tambah_iuran_khusus",
