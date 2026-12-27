@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { formatDateId } from "../lib/receipt";
 import { NOTIFY_DAYS, NOTIFY_STORAGE_KEY, reminderNotification } from "../lib/notify";
 
 type Native = (plugin: string, method: string, options: object) => Promise<{ granted?: boolean; enabled?: boolean }>;
@@ -33,7 +34,7 @@ export default function NotifyToggle({ arrears, owed }: { arrears: number; owed:
   const [message, setMessage] = useState<string | null>(null);
 
   async function apply(call: Native) {
-    const content = reminderNotification(arrears, owed);
+    const content = reminderNotification(arrears, owed, formatDateId(new Date()));
     if (!content) {
       await call("RfNotify", "cancel", {});
       return "lunas";

@@ -950,8 +950,8 @@ async function main() {
   });
 
   await check("pengingat notifikasi: isi sesuai tunggakan dan kode native terpasang", () => {
-    assert.equal(reminderNotification(0, 0), null);
-    const n = reminderNotification(2, 10000)!;
+    assert.equal(reminderNotification(0, 0, "27 Desember 2026"), null);
+    const n = reminderNotification(2, 10000, "27 Desember 2026")!;
     assert.ok(n.body.includes("2 bulan") && n.body.includes(formatRupiah(10000)));
     assert.equal(NOTIFY_DAYS, "1,10,20");
     const plugin = readFileSync("android-native-patch/java/RfNotifyPlugin.java", "utf8");
