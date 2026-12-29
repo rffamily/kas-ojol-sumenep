@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { getDb, schema } from "../../db/client";
 import { writeAudit } from "../../lib/audit";
 import { requireBendahara } from "../../lib/auth";
+import { formatRupiah } from "../../lib/format";
 import { ForbiddenError } from "../../lib/permissions";
 import { validateSpecialInput } from "../../lib/special-contribution";
 import type { FormState } from "../actions";
@@ -73,4 +74,62 @@ export async function toggleSpecialPaidAction(formData: FormData): Promise<void>
   });
   revalidatePath(`/iuran-khusus/${contributionId}`);
   revalidatePath("/iuran-khusus");
+}
+
+/** Perbaiki judul atau nominal; catatan bayar yang sudah ada ikut memakai nominal yang benar. */
+export async function updateSpecialAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  let session;
+  try {
+    session = await requireBendahara();
+  } catch (e) {
+    if (e instanceof ForbiddenError) return { error: e.message };
+    throw e;
+  }
+  const id = Number(formData.get("id"));
+  if (!Number.isInteger(id) || id <= 0) return { error: "Iuran tidak ditemukan" };
+  const parsed = validateSpecialInput({ title: formData.get("title"), amount: formData.get("amount") });
+  if (!parsed.ok) return { error: parsed.error };
+  const db = getDb();
+  const [before] = await db.select().from(schema.specialContributions).where(eq(schema.specialContributions.id, id)).limit(1);
+  if (!before) return { error: "Iuran tidak ditemukan" };
+  const { title, amount } = parsed.value;
+  await db.update(schema.specialContributions).set({ title, amount }).where(eq(schema.specialContributions.id, id));
+  if (amount !== before.amount) {
+    await db.update(schema.specialPayments).set({ amount }).where(eq(schema.specialPayments.contributionId, id));
+  }
+  await writeAudit(session, {
+    action: "ubah_iuran_khusus",
+    targetTable: "special_contributions",
+    targetId: id,
+    summary: `Mengubah iuran khusus ${before.title} ${formatRupiah(before.amount)} menjadi ${title} ${formatRupiah(amount)}`,
+  });
+  revalidatePath(`/iuran-khusus/${id}`);
+  revalidatePath("/iuran-khusus");
+  return { ok: "Perubahan disimpan." };
+}
+
+export async function deleteSpecialAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  let session;
+  try {
+    session = await requireBendahara();
+  } catch (e) {
+    if (e instanceof ForbiddenError) return { error: e.message };
+    throw e;
+  }
+  const id = Number(formData.get("id"));
+  if (!Number.isInteger(id) || id <= 0) return { error: "Iuran tidak ditemukan" };
+  const db = getDb();
+  const [before] = await db.select().from(schema.specialContributions).where(eq(schema.specialContributions.id, id)).limit(1);
+  if (!before) return { error: "Iuran tidak ditemukan" };
+  const [paid] = await db.select({ id: schema.specialPayments.id }).from(schema.specialPayments).where(eq(schema.specialPayments.contributionId, id)).limit(1);
+  if (paid) return { error: "Sudah ada anggota yang membayar. Batalkan dulu tanda bayarnya." };
+  await db.delete(schema.specialContributions).where(eq(schema.specialContributions.id, id));
+  await writeAudit(session, {
+    action: "hapus_iuran_khusus",
+    targetTable: "special_contributions",
+    targetId: id,
+    summary: `Menghapus iuran khusus ${before.title} ${formatRupiah(before.amount)}`,
+  });
+  revalidatePath("/iuran-khusus");
+  redirect("/iuran-khusus");
 }

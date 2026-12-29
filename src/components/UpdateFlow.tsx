@@ -78,9 +78,9 @@ export default function UpdateFlow({ update, onClose, bare = false }: { update: 
   }
 
   return (
-    <div role="status" className={bare ? "flex flex-col gap-2 text-sm" : "card mb-4 flex flex-col gap-2 p-3 text-sm"}>
+    <div className={bare ? "flex flex-col gap-2 text-sm" : "card mb-4 flex flex-col gap-2 p-3 text-sm"}>
       <div className="flex items-center justify-between gap-3">
-        <span>
+        <span aria-hidden={phase === "mengunduh"}>
           {phase === "mengunduh"
             ? `Mengunduh versi ${update.version}... ${percent}%`
             : phase === "siap"
@@ -106,11 +106,26 @@ export default function UpdateFlow({ update, onClose, bare = false }: { update: 
         </span>
       </div>
       {phase === "mengunduh" ? (
-        <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ background: "var(--border)" }}>
+        <div
+          role="progressbar"
+          aria-label={`Mengunduh versi ${update.version}`}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent}
+          className="h-1.5 w-full overflow-hidden rounded-full"
+          style={{ background: "var(--border)" }}
+        >
           <div className="h-full rounded-full" style={{ width: `${percent}%`, background: "var(--accent)" }} />
         </div>
       ) : null}
-      {note ? <p className="text-xs opacity-80">{note}</p> : null}
+      <p role="status" className="sr-only">
+        {phase === "mengunduh" ? "Sedang mengunduh pembaruan." : phase === "siap" ? "Pembaruan siap dipasang." : phase === "galat" ? "Pembaruan gagal." : ""}
+      </p>
+      {note ? (
+        <p role="status" className="text-xs opacity-80">
+          {note}
+        </p>
+      ) : null}
     </div>
   );
 }

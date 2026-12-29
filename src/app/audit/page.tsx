@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import AppShell from "../../components/AppShell";
+import { ROLE_LABEL, parseRole } from "../../lib/account";
 import { getStaffSession } from "../../lib/auth";
 import { formatDateTimeWib } from "../../lib/ledger";
 import { loadAuditPage } from "../../lib/queries";
@@ -8,12 +9,10 @@ import { loadAuditPage } from "../../lib/queries";
 export const dynamic = "force-dynamic";
 
 const PER_PAGE = 30;
-const ROLE_LABEL: Record<string, string> = {
-  bendahara: "Bendahara",
-  ketua: "Ketua",
-  pengawas: "Pengawas",
-  developer: "Developer",
-};
+function parsedRole(value: string): string {
+  const role = parseRole(value);
+  return role ? ROLE_LABEL[role] : value;
+}
 
 export default async function AuditPage({ searchParams }: { searchParams: Promise<{ hal?: string }> }) {
   const session = await getStaffSession();
@@ -41,7 +40,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
               <li key={r.id} className="card p-3">
                 <div className="flex items-center justify-between gap-2 text-xs opacity-70">
                   <span>{formatDateTimeWib(r.createdAt)} WIB</span>
-                  <span className="badge badge-muted">{ROLE_LABEL[r.actorRole] ?? r.actorRole}</span>
+                  <span className="badge badge-muted">{parsedRole(r.actorRole)}</span>
                 </div>
                 <p className="mt-1 break-words text-sm">{r.summary}</p>
                 <p className="mt-0.5 text-xs opacity-70">oleh {r.actorUsername}</p>

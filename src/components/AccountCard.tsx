@@ -57,7 +57,14 @@ export default function AccountCard({
         aria-label={open ? "Perkecil kartu profil" : "Perbesar kartu profil"}
         className="flex w-full items-center justify-between gap-3 text-left"
       >
-        {open ? <span className="font-semibold">Profil dan kata sandi</span> : <UserAvatar key={version} userId={userId} initials={initials} size={56} version={version} />}
+        {open ? (
+          <span className="font-semibold">Profil dan kata sandi</span>
+        ) : (
+          <span className="flex items-center gap-3">
+            <UserAvatar key={version} userId={userId} initials={initials} size={56} version={version} />
+            <span className="font-semibold">Profil dan kata sandi</span>
+          </span>
+        )}
         <svg
           width="20"
           height="20"

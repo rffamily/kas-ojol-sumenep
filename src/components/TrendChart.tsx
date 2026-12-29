@@ -44,7 +44,7 @@ export default function TrendChart({
               opacity={t === 0 ? 0.3 : 0.22}
               strokeDasharray={t === 0 ? undefined : "5 4"}
             />
-            <text x={padLeft - 6} y={y(t) + 3} textAnchor="end" fontSize="9" fill="currentColor" opacity="0.7">
+            <text x={padLeft - 6} y={y(t) + 3} textAnchor="end" fontSize="11" fill="currentColor" opacity="0.7">
               {axisLabel(t)}
             </text>
           </g>
@@ -87,7 +87,7 @@ export default function TrendChart({
                 x={cx}
                 y={H - 8}
                 textAnchor="middle"
-                fontSize="9"
+                fontSize="11"
                 fill="currentColor"
                 opacity={active ? 1 : 0.7}
                 fontWeight={active ? 700 : 400}

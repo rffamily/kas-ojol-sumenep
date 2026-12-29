@@ -9,6 +9,7 @@ export type ReminderItem = { nomorUrut: number; nama: string; label: string; lin
 export default function ReminderTools({ groupText, items, dayKey }: { groupText: string; items: ReminderItem[]; dayKey: string }) {
   const [message, setMessage] = useState<string | null>(null);
   const [done, setDone] = useState<number[]>([]);
+  const [skipped, setSkipped] = useState<number[]>([]);
   const [wizard, setWizard] = useState(false);
 
   const queue = items.filter((i) => i.link && !done.includes(i.nomorUrut));
@@ -19,12 +20,23 @@ export default function ReminderTools({ groupText, items, dayKey }: { groupText:
     try {
       const raw = localStorage.getItem(dayKey);
       if (raw) setDone(JSON.parse(raw) as number[]);
+      const rawSkipped = localStorage.getItem(`${dayKey}-lewati`);
+      if (rawSkipped) setSkipped(JSON.parse(rawSkipped) as number[]);
     } catch {
       /* penyimpanan tidak tersedia */
     }
   }, [dayKey]);
 
-  function mark(n: number) {
+  function mark(n: number, skip = false) {
+    if (skip) {
+      const nextSkipped = [...skipped, n];
+      setSkipped(nextSkipped);
+      try {
+        localStorage.setItem(`${dayKey}-lewati`, JSON.stringify(nextSkipped));
+      } catch {
+        /* abaikan */
+      }
+    }
     const next = [...done, n];
     setDone(next);
     try {
@@ -85,7 +97,7 @@ export default function ReminderTools({ groupText, items, dayKey }: { groupText:
       {wizard ? (
         <div className="flex flex-col gap-2 rounded-lg border border-[var(--border)] p-3">
           <p className="text-xs opacity-70">
-            Sudah diingatkan hari ini: {done.length} dari {withLink} anggota ber-WhatsApp.
+            WhatsApp dibuka hari ini: {done.length - skipped.length} dari {withLink} anggota. Dilewati: {skipped.length}.
           </p>
           {current ? (
             <>
@@ -97,13 +109,13 @@ export default function ReminderTools({ groupText, items, dayKey }: { groupText:
                 <button type="button" className="btn-small" onClick={sendCurrent}>
                   Buka WhatsApp
                 </button>
-                <button type="button" className="btn-ghost" onClick={() => mark(current.nomorUrut)}>
+                <button type="button" className="btn-ghost" onClick={() => mark(current.nomorUrut, true)}>
                   Lewati
                 </button>
               </div>
             </>
           ) : (
-            <p>Semua sudah diingatkan hari ini. Terima kasih.</p>
+            <p>Daftar hari ini sudah habis.</p>
           )}
         </div>
       ) : null}
