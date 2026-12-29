@@ -8,7 +8,7 @@ import { requireBendahara } from "../../lib/auth";
 import { formatRupiah } from "../../lib/format";
 import { MONTH_NAMES } from "../../lib/kas";
 import { ForbiddenError } from "../../lib/permissions";
-import { parseProofMonths, proofTotal } from "../../lib/proof";
+import { parseProofMonths, proofPaymentNote, proofTotal } from "../../lib/proof";
 import { loadMember, loadMemberPayments, loadMonthlyAmount } from "../../lib/queries";
 import { generateTrxCode, monthsLabel, rowTrxCode } from "../../lib/receipt";
 import type { FormState } from "../actions";
@@ -56,7 +56,7 @@ export async function approveProofAction(_prev: FormState, formData: FormData): 
     month,
     amount: monthlyAmount,
     trxCode: rowTrxCode(base, i, months.length),
-    notes: `Bukti transfer #${proof.id}`,
+    notes: proofPaymentNote(proof.id),
     paidAt: now,
     recordedByUserId: g.session.id,
   }));

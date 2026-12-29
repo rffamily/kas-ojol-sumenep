@@ -119,6 +119,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
               <input type="date" name="sampai" defaultValue={to ?? ""} className="field" />
             </span>
           </label>
+          <p className="col-span-3 text-xs opacity-70">Bila tanggal diisi, pilihan tahun dan bulan diabaikan.</p>
           <button type="submit" className="btn col-span-3">
             Terapkan
           </button>

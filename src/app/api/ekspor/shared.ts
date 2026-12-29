@@ -19,20 +19,27 @@ export async function loadExport(req: Request): Promise<ExportData> {
   const validYear = Number.isInteger(year) && year >= 2000 && year <= 2100 ? year : undefined;
   const validMonth = Number.isInteger(month) && month >= 1 && month <= 12 ? month : undefined;
 
+  const from = parseDateParam(url.searchParams.get("dari"));
+  const to = parseDateParam(url.searchParams.get("sampai"));
+
   const { payments, expenses } = await loadLedgerSources();
   const rows = filterLedger(buildLedger(payments, expenses), {
     year: validYear,
     month: validMonth,
     type,
     q: normalizeQuery(url.searchParams.get("q")),
-    from: parseDateParam(url.searchParams.get("dari")),
-    to: parseDateParam(url.searchParams.get("sampai")),
+    from,
+    to,
   });
 
-  const parts = [validMonth ? MONTH_NAMES[validMonth - 1] : null, validYear ? String(validYear) : "semua tahun"].filter(Boolean);
+  const ranged = Boolean(from || to);
+  const period = ranged
+    ? `${from ?? "awal"} sampai ${to ?? "sekarang"}`
+    : [validMonth ? MONTH_NAMES[validMonth - 1] : null, validYear ? String(validYear) : "semua tahun"].filter(Boolean).join(" ");
   const typeLabel = type === "masuk" ? " (pemasukan)" : type === "keluar" ? " (kas keluar)" : "";
-  const fileTag = [validYear ?? "semua", validMonth ? String(validMonth).padStart(2, "0") : null, type !== "semua" ? type : null]
+  const fileTag = (ranged ? [from ?? "awal", to ?? "kini"] : [validYear ?? "semua", validMonth ? String(validMonth).padStart(2, "0") : null])
+    .concat(type !== "semua" ? type : null)
     .filter(Boolean)
     .join("-");
-  return { ok: true, rows, label: `${parts.join(" ")}${typeLabel}`, fileTag };
+  return { ok: true, rows, label: `${period}${typeLabel}`, fileTag };
 }

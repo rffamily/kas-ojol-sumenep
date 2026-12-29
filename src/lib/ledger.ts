@@ -118,9 +118,11 @@ export function normalizeQuery(value: unknown): string {
 }
 
 export function filterLedger(rows: LedgerRow[], f: LedgerFilter): LedgerRow[] {
+  // Rentang tanggal menggantikan pilihan tahun dan bulan, agar rentang lintas tahun tidak terpotong.
+  const ranged = Boolean(f.from || f.to);
   return rows.filter((r) => {
-    if (f.year && Number(r.date.slice(0, 4)) !== f.year) return false;
-    if (f.month && Number(r.date.slice(5, 7)) !== f.month) return false;
+    if (!ranged && f.year && Number(r.date.slice(0, 4)) !== f.year) return false;
+    if (!ranged && f.month && Number(r.date.slice(5, 7)) !== f.month) return false;
     if (f.type && f.type !== "semua" && r.type !== f.type) return false;
     if (f.from && r.date < f.from) return false;
     if (f.to && r.date > f.to) return false;
