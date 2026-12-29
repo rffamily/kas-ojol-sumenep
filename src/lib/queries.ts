@@ -1,7 +1,8 @@
 import { MONTHLY_AMOUNT_KEY, parseMonthlyAmount } from "./monthly-amount";
 import { ANNOUNCEMENT_KEY, parseAnnouncement, type Announcement } from "./announcement";
-import { and, asc, desc, eq, gte, like, lte, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, like, lte, or, sql } from "drizzle-orm";
 import { ROLE_LABEL, parseRole } from "./account";
+import { proofPaymentNote } from "./proof";
 import { getDb, schema } from "../db/client";
 import { memberStart, type ExpenseRow, type MemberRow, type PaymentRow, type YearMonth } from "./kas";
 import type { LedgerExpense, LedgerPayment } from "./ledger";
@@ -422,6 +423,21 @@ export async function loadProofs(limit = 60): Promise<ProofRow[]> {
     .innerJoin(schema.members, eq(schema.paymentProofs.memberId, schema.members.id))
     .orderBy(desc(schema.paymentProofs.createdAt))
     .limit(limit);
+}
+
+/** Uang yang benar-benar tercatat untuk tiap bukti yang disetujui (dari catatan iurannya). */
+export async function loadProofPaidTotals(ids: number[]): Promise<Map<number, number>> {
+  const totals = new Map<number, number>();
+  if (ids.length === 0) return totals;
+  const rows = await getDb()
+    .select({ notes: schema.monthlyPayments.notes, amount: schema.monthlyPayments.amount })
+    .from(schema.monthlyPayments)
+    .where(inArray(schema.monthlyPayments.notes, ids.map(proofPaymentNote)));
+  for (const r of rows) {
+    const id = Number(r.notes?.slice(r.notes.indexOf("#") + 1));
+    totals.set(id, (totals.get(id) ?? 0) + r.amount);
+  }
+  return totals;
 }
 
 export async function loadPendingProofCount(): Promise<number> {

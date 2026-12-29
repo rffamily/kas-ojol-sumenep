@@ -415,7 +415,7 @@ async function main() {
   });
 
   await check("validasi pencatatan iuran", () => {
-    const ok = validatePaymentInput({ memberId: "3", year: "2026", months: ["4", "3", "3"], amount: "", notes: " " });
+    const ok = validatePaymentInput({ memberId: "3", year: "2026", months: ["4", "3", "3"], amount: "5000", notes: " " });
     assert.equal(ok.ok, true);
     if (ok.ok) {
       assert.deepEqual(ok.value.months, [3, 4]);
@@ -425,12 +425,13 @@ async function main() {
     const custom = validatePaymentInput({ memberId: 1, year: 2026, months: [1], amount: "Rp 50.000", notes: "tunai" });
     assert.equal(custom.ok && custom.value.amount, 50000);
     assert.equal(ok.ok && ok.value.paidDate, null);
-    const dated = validatePaymentInput({ memberId: 1, year: 2026, months: [1], amount: "", notes: "", paidDate: "2026-12-13" });
+    const dated = validatePaymentInput({ memberId: 1, year: 2026, months: [1], amount: "5000", notes: "", paidDate: "2026-12-13" });
+    assert.equal(validatePaymentInput({ memberId: 1, year: 2026, months: [1], amount: "", notes: "" }).ok, false);
     assert.equal(dated.ok && dated.value.paidDate, "2026-12-13");
-    assert.equal(validatePaymentInput({ memberId: 1, year: 2026, months: [1], amount: "", notes: "", paidDate: "2026-02-30" }).ok, false);
-    assert.equal(validatePaymentInput({ memberId: 1, year: 2026, months: [], amount: "", notes: "" }).ok, false);
-    assert.equal(validatePaymentInput({ memberId: 1, year: 2026, months: [13], amount: "", notes: "" }).ok, false);
-    assert.equal(validatePaymentInput({ memberId: 0, year: 2026, months: [1], amount: "", notes: "" }).ok, false);
+    assert.equal(validatePaymentInput({ memberId: 1, year: 2026, months: [1], amount: "5000", notes: "", paidDate: "2026-02-30" }).ok, false);
+    assert.equal(validatePaymentInput({ memberId: 1, year: 2026, months: [], amount: "5000", notes: "" }).ok, false);
+    assert.equal(validatePaymentInput({ memberId: 1, year: 2026, months: [13], amount: "5000", notes: "" }).ok, false);
+    assert.equal(validatePaymentInput({ memberId: 0, year: 2026, months: [1], amount: "5000", notes: "" }).ok, false);
     assert.equal(validatePaymentInput({ memberId: 1, year: 1999, months: [1], amount: "", notes: "" }).ok, false);
     assert.equal(validatePaymentInput({ memberId: 1, year: 2026, months: [1], amount: "0", notes: "" }).ok, false);
     assert.equal(validatePaymentInput({ memberId: 1, year: 2026, months: [1], amount: "99999999999", notes: "" }).ok, false);
@@ -459,6 +460,7 @@ async function main() {
     assert.equal(filterLedger(rows, { year: 2026, month: 2 }).length, 2);
     assert.equal(filterLedger(rows, { type: "keluar" }).length, 1);
     assert.equal(filterLedger(rows, { year: 2025 }).length, 0);
+    assert.equal(filterLedger(rows, { year: 2025, from: "2000-01-01" }).length, rows.length);
     assert.equal(parseLedgerType("aneh"), "semua");
     const items = Array.from({ length: 120 }, (_, i) => i);
     const p1 = paginate(items, 1, 50);

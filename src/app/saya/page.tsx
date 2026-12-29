@@ -75,7 +75,7 @@ export default async function SayaPage() {
         </section>
 
         {member.isActive ? (
-          <ProofForm unpaidMonths={paidFlags.map((p, i) => (p ? 0 : i + 1)).filter((m) => m >= firstDueMonth(now.year, member.mulai))} year={now.year} />
+          <ProofForm unpaidMonths={paidFlags.map((p, i) => (p ? 0 : i + 1)).filter((m) => m >= firstDueMonth(now.year, member.mulai))} waitingMonths={proofs.filter((p) => p.status === "pending" && p.year === now.year).flatMap((p) => parseProofMonths(p.months))} year={now.year} />
         ) : null}
         {proofs.length > 0 ? (
           <section className="card flex flex-col gap-2 p-4 text-sm">

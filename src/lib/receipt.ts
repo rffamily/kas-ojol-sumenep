@@ -1,4 +1,4 @@
-import { DEFAULT_MONTHLY_AMOUNT, type Platform } from "./constants";
+import type { Platform } from "./constants";
 import { formatRupiah } from "./format";
 import { MONTH_NAMES, PLATFORM_LABEL } from "./kas";
 
@@ -122,7 +122,8 @@ export function validatePaymentInput(raw: {
   if (months.some((m) => !Number.isInteger(m) || m < 1 || m > 12)) return { ok: false, error: "Bulan tidak valid" };
 
   const amountText = String(raw.amount ?? "").replace(/\D/g, "");
-  const amount = amountText ? Number(amountText) : DEFAULT_MONTHLY_AMOUNT;
+  if (!amountText) return { ok: false, error: "Isi nominal per bulan" };
+  const amount = Number(amountText);
   if (amount <= 0 || amount > MAX_PAYMENT_AMOUNT) return { ok: false, error: "Nominal tidak valid" };
 
   const notes = String(raw.notes ?? "").trim().slice(0, 200);

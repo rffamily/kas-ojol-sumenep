@@ -109,16 +109,17 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
             <option value="keluar">Keluar</option>
           </select>
           <input name="q" defaultValue={q} placeholder="Cari nama atau kode transaksi" aria-label="Cari" className="field col-span-3" />
-          <label className="col-span-3 grid grid-cols-2 gap-3 text-xs opacity-80">
-            <span className="flex flex-col gap-1">
+          <div className="col-span-3 grid grid-cols-2 gap-3 text-xs opacity-80">
+            <label className="flex flex-col gap-1">
               Dari tanggal
               <input type="date" name="dari" defaultValue={from ?? ""} className="field" />
-            </span>
-            <span className="flex flex-col gap-1">
+            </label>
+            <label className="flex flex-col gap-1">
               Sampai tanggal
               <input type="date" name="sampai" defaultValue={to ?? ""} className="field" />
-            </span>
-          </label>
+            </label>
+          </div>
+          <p className="col-span-3 text-xs opacity-70">Bila tanggal diisi, pilihan tahun dan bulan diabaikan.</p>
           <button type="submit" className="btn col-span-3">
             Terapkan
           </button>

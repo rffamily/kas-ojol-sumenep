@@ -27,7 +27,7 @@ async function shrink(file: File): Promise<string> {
   throw new Error("besar");
 }
 
-export default function ProofForm({ unpaidMonths, year }: { unpaidMonths: number[]; year: number }) {
+export default function ProofForm({ unpaidMonths, waitingMonths, year }: { unpaidMonths: number[]; waitingMonths: number[]; year: number }) {
   const [state, action, pending] = useActionState(submitProofAction, initial);
   const [photo, setPhoto] = useState("");
   const [localError, setLocalError] = useState<string | null>(null);
@@ -44,14 +44,23 @@ export default function ProofForm({ unpaidMonths, year }: { unpaidMonths: number
     }
   }
 
-  if (unpaidMonths.length === 0) return null;
+  const open = unpaidMonths.filter((m) => !waitingMonths.includes(m));
+  const waiting = waitingMonths.map((m) => MONTH_NAMES[m - 1]).join(", ");
+  if (open.length === 0) {
+    return waiting ? (
+      <p role="status" className="card p-4 text-sm">
+        Bukti untuk {waiting} {year} sedang menunggu pemeriksaan bendahara.
+      </p>
+    ) : null;
+  }
   return (
     <form action={action} className="card flex flex-col gap-3 p-4">
       <h2 className="text-sm font-semibold">Kirim bukti transfer</h2>
       <p className="text-xs opacity-70">Sudah transfer? Pilih bulan yang dibayar dan lampirkan foto bukti. Bendahara akan mencatatnya setelah memeriksa.</p>
+      {waiting ? <p className="text-xs opacity-70">Sedang menunggu pemeriksaan: {waiting}.</p> : null}
       <fieldset className="grid grid-cols-3 gap-2">
         <legend className="mb-1 text-xs opacity-70">Bulan yang dibayar ({year})</legend>
-        {unpaidMonths.map((m) => (
+        {open.map((m) => (
           <label key={m} className="flex min-h-[2.75rem] items-center gap-2 rounded-lg border border-[var(--border)] p-2 text-xs">
             <input type="checkbox" name="bulan" value={m} />
             {MONTH_NAMES[m - 1]}

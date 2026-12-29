@@ -76,7 +76,7 @@ export default function PaymentForm({
       </label>
       <label className="flex flex-col gap-1 text-sm">
         Nominal per bulan (Rp)
-        <input name="nominal" type="text" inputMode="numeric" defaultValue={String(defaultAmount)} className="field" />
+        <input name="nominal" type="text" inputMode="numeric" required defaultValue={String(defaultAmount)} className="field" />
       </label>
       <label className="flex flex-col gap-1 text-sm">
         Catatan (boleh dikosongkan)

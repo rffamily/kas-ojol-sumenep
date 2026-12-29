@@ -24,6 +24,11 @@ export function validateProofMonths(raw: unknown[], paidMonths: number[]): { ok:
   return { ok: true, months };
 }
 
+/** Catatan pada iuran hasil persetujuan bukti; dipakai untuk mencari kembali nominal yang tercatat. */
+export function proofPaymentNote(proofId: number): string {
+  return `Bukti transfer #${proofId}`;
+}
+
 export function proofTotal(months: number[], monthlyAmount: number = DEFAULT_MONTHLY_AMOUNT): number {
   return months.length * monthlyAmount;
 }

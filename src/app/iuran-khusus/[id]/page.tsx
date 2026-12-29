@@ -2,8 +2,6 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import AppShell from "../../../components/AppShell";
-import ConfirmForm from "../../../components/ConfirmForm";
-import SubmitButton from "../../../components/SubmitButton";
 import ReportShare from "../../../components/ReportShare";
 import { getDb, schema } from "../../../db/client";
 import { getStaffSession } from "../../../lib/auth";
@@ -11,7 +9,8 @@ import { formatRupiah } from "../../../lib/format";
 import { canMutate } from "../../../lib/permissions";
 import { loadMembers } from "../../../lib/queries";
 import { buildSpecialText } from "../../../lib/special-contribution";
-import { toggleSpecialPaidAction } from "../actions";
+import EditSpecialCard from "./edit-card";
+import MemberToggleList from "./member-toggle-list";
 
 export const dynamic = "force-dynamic";
 
@@ -51,26 +50,8 @@ export default async function SpecialDetailPage({ params }: { params: Promise<{ 
           </p>
           <p className="mt-1 text-xs opacity-70">Dicatat terpisah dari saldo kas bulanan.</p>
         </section>
-        <ul className="flex flex-col gap-2">
-          {active.map((m) => {
-            const isPaid = paidSet.has(m.id);
-            return (
-              <li key={m.id} className="card flex items-center justify-between gap-3 p-3">
-                <span className="min-w-0 truncate text-sm">{m.nama}</span>
-                {mutate ? (
-                  <ConfirmForm action={toggleSpecialPaidAction} message={isPaid ? `Batalkan tanda bayar ${m.nama}?` : null}>
-                    <input type="hidden" name="contributionId" value={c.id} />
-                    <input type="hidden" name="memberId" value={m.id} />
-                    <input type="hidden" name="paid" value={isPaid ? "0" : "1"} />
-                    <SubmitButton className={isPaid ? "btn-small" : "btn-ghost"}>{isPaid ? "✓ Sudah bayar" : "Tandai bayar"}</SubmitButton>
-                  </ConfirmForm>
-                ) : (
-                  <span className={`badge ${isPaid ? "badge-ok" : "badge-muted"}`}>{isPaid ? "Sudah" : "Belum"}</span>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        {mutate ? <EditSpecialCard key={`${c.title}-${c.amount}`} id={c.id} title={c.title} amount={c.amount} paidCount={payments.length} /> : null}
+        <MemberToggleList contributionId={c.id} members={active.map((m) => ({ id: m.id, nama: m.nama, isPaid: paidSet.has(m.id) }))} canMutate={mutate} />
         <ReportShare text={text} />
       </div>
     </AppShell>
