@@ -54,7 +54,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
         <InstallPrompt apk={apk ? { version: apk.version, url: apk.url } : null} />
         <PublicSummary />
         <p className="pb-4 text-center text-xs opacity-70">
-          Pengurus (bendahara, ketua, pengawas) masuk lewat tombol Masuk untuk mengelola kas.
+          Pengurus masuk lewat tombol Masuk: bendahara mencatat kas, ketua dan pengawas melihat.
         </p>
         <p className="pb-4 text-center text-sm">
           Anggota ingin melihat iuran sendiri?{" "}

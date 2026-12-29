@@ -11,7 +11,7 @@ export default function MemberPicker({ members, year }: { members: PickerMember[
   const [q, setQ] = useState("");
   const matches = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return (needle ? members.filter((m) => m.nama.toLowerCase().includes(needle)) : members).slice(0, 40);
+    return needle ? members.filter((m) => m.nama.toLowerCase().includes(needle)) : members;
   }, [q, members]);
 
   return (

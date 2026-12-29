@@ -1,7 +1,7 @@
 /* Service worker Kas Ojol Sumenep.
    Hanya menyimpan berkas statis dan halaman "tidak ada koneksi".
    Halaman, data, dan API TIDAK pernah disimpan agar data kas selalu terbaru. */
-const CACHE = "kas-ojol-statis-v1";
+const CACHE = "kas-ojol-statis-v2";
 const PRECACHE = ["/offline.html", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {

@@ -6,7 +6,7 @@ import { getDb, schema } from "../../db/client";
 import { getSession } from "../../lib/auth";
 import { loadLinkedMemberId, loadMember, loadMemberPayments } from "../../lib/queries";
 import { jakartaYearMonth } from "../../lib/kas";
-import { validateProofDataUrl, validateProofMonths } from "../../lib/proof";
+import { parseProofMonths, validateProofDataUrl, validateProofMonths } from "../../lib/proof";
 import { createRateLimiter } from "../../lib/rate-limit";
 import type { FormState } from "../actions";
 
@@ -32,10 +32,12 @@ export async function submitProofAction(_prev: FormState, formData: FormData): P
   try {
     const db = getDb();
     const waiting = await db
-      .select({ id: schema.paymentProofs.id })
+      .select({ year: schema.paymentProofs.year, months: schema.paymentProofs.months })
       .from(schema.paymentProofs)
       .where(and(eq(schema.paymentProofs.memberId, memberId), eq(schema.paymentProofs.status, "pending")))
       .limit(3);
+    const inQueue = waiting.filter((w) => w.year === year).flatMap((w) => parseProofMonths(w.months));
+    if (months.months.some((m) => inQueue.includes(m))) return { error: "Ada bulan yang buktinya sudah dikirim dan menunggu diperiksa." };
     if (waiting.length >= 3) return { error: "Masih ada 3 bukti yang menunggu konfirmasi bendahara." };
     await db.insert(schema.paymentProofs).values({ memberId, year, months: months.months.join(","), image: image.base64, note });
   } catch {
